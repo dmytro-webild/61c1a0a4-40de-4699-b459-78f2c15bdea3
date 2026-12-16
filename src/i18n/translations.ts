@@ -207,7 +207,7 @@ export const translations = {
     hero: {
       tag: "Panneaux acoustiques",
       titleLine1: "Acoustique de précision",
-      titleLine2: "pour espaces modernes",
+      titleLine2: "pour un espace convivial",
       primaryButton: "Explorer les produits",
       statement: "Conçus pour une clarté acoustique pure.",
       label: "Solutions Acoustiques",
