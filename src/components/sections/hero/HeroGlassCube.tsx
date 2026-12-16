@@ -178,7 +178,7 @@ export default function HeroGlassCube({
             envMapIntensity: 1.1,
           },
     );
-    const coreMat = new THREE.MeshPhysicalMaterial({ color: 0xff8a2c, emissive: 0xff8a2c, emissiveIntensity: 0.55, roughness: 0.3, metalness: 0.2, clearcoat: 1 });
+    const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x120a02, emissive: 0x120a02, emissiveIntensity: 0.1, roughness: 0.4, metalness: 0.9, clearcoat: 1 });
 
     const backCanvas = document.createElement("canvas");
     backCanvas.width = 256;
@@ -261,8 +261,10 @@ export default function HeroGlassCube({
       if (glow) {
         hemi.groundColor.setStyle(glow);
         under.color.setStyle(glow);
-        coreMat.color.setStyle(glow);
-        coreMat.emissive.setStyle(glow);
+        const darkCoreColor = new THREE.Color().setStyle(glow).multiplyScalar(0.12);
+        coreMat.color.copy(darkCoreColor);
+        coreMat.emissive.copy(darkCoreColor);
+        coreMat.emissiveIntensity = 0.1;
       }
       if (sky) hemi.color.setStyle(sky);
     };
