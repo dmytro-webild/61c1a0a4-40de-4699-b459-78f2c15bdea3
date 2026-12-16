@@ -42,7 +42,7 @@ export default function HomePage() {
           statement="Engineered for pure acoustic clarity."
           label="Acoustic Solutions"
           description="Transform your space with precision panels engineered for sound control."
-          shape="acousticDiscPanel"
+          shape="acousticWave"
           introDelay={1.3}
         />
       </div>
@@ -53,13 +53,6 @@ export default function HomePage() {
           title="Premium Acoustic Solutions"
           description="Engineered sound absorption panels combining studio-grade noise control with elegant architectural finishes."
           items={[
-            {
-              title: "Velvet Circular Panel",
-              meta: "3D Acoustic Disc",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NW0ADWcCBXT1gWsgetmq9SQT4q/uploaded-1797425925705-knabreqo.jpg",
-              imageAlt: "Circular purple velvet acoustic panel mounted on wall",
-              href: "#contact"
-            },
             {
               title: "Classic Slat Panel",
               meta: "Wood Slat",
