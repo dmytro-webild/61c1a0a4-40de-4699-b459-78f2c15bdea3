@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #f8f1e6;
-  --primary-cta-text: #050101;
-  --secondary-cta: #0f0201;
-  --secondary-cta-text: #f8f1e6;
-  --background-accent: #ff8a2c;
+  --primary-cta: #f8f3ea;
+  --primary-cta-text: #060300;
+  --secondary-cta: #0e0800;
+  --secondary-cta-text: #f8f3ea;
+  --background-accent: #ffc04d;
 
-  --background: #050101;
-  --foreground: #f8f1e6;
-  --card: #160201;
+  --background: #060300;
+  --foreground: #f8f3ea;
+  --card: #140b00;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,26 +25,26 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #130201;
-  --muted-foreground: #9c968f;
+  --muted: #110900;
+  --muted-foreground: #9c9891;
   --accent: var(--background-accent);
-  --accent-foreground: #050101;
-  --deep: #030101;
-  --deep-foreground: #f8f1e6;
+  --accent-foreground: #060300;
+  --deep: #030200;
+  --deep-foreground: #f8f3ea;
   --destructive: #ff6b5b;
   --destructive-foreground: var(--background);
-  --border: #292523;
+  --border: #2a2723;
   --input: var(--border);
   --ring: var(--primary-cta);
   --hairline: color-mix(in srgb, var(--foreground) 13%, transparent);
 
-  --glow-deep: #5c0603;
-  --glow-mid: #e0300c;
-  --glow-low: #ffb347;
-  --glow-floor: #ffe6a8;
-  --glass-tint: #a8100a;
-  --glass-glow: #ff8a2c;
-  --glass-sky: #1a0101;
+  --glow-deep: #4a2a02;
+  --glow-mid: #e08a0c;
+  --glow-low: #ffd37a;
+  --glow-floor: #fff3d0;
+  --glass-tint: #c06a06;
+  --glass-glow: #ffc04d;
+  --glass-sky: #241302;
 
   --font-heading: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
