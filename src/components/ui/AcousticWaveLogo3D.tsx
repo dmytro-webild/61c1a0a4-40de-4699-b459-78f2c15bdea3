@@ -99,6 +99,38 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
       group.add(mesh);
     }
 
+    // 3D Text ring with "ACOUSTIC WAVE"
+    const textCanvas = document.createElement("canvas");
+    textCanvas.width = 1024;
+    textCanvas.height = 128;
+    const textCtx = textCanvas.getContext("2d");
+    if (textCtx) {
+      textCtx.font = "900 64px 'Inter Tight', sans-serif";
+      textCtx.fillStyle = "#ffffff";
+      textCtx.textAlign = "center";
+      textCtx.textBaseline = "middle";
+      textCtx.shadowColor = "#3fa7c9";
+      textCtx.shadowBlur = 14;
+      textCtx.fillText("ACOUSTIC WAVE  ✦  ACOUSTIC WAVE  ✦  ", 512, 64);
+    }
+    const textTex = new THREE.CanvasTexture(textCanvas);
+    textTex.wrapS = THREE.RepeatWrapping;
+    textTex.wrapT = THREE.ClampToEdgeWrapping;
+    textTex.repeat.set(1, 1);
+
+    const textRingMat = new THREE.MeshStandardMaterial({
+      map: textTex,
+      transparent: true,
+      opacity: 0.95,
+      side: THREE.DoubleSide,
+      emissive: accentColor,
+      emissiveMap: textTex,
+      emissiveIntensity: 0.85,
+    });
+    const textRingGeo = new THREE.CylinderGeometry(0.92, 0.92, 0.22, 48, 1, true);
+    const textRingMesh = new THREE.Mesh(textRingGeo, textRingMat);
+    group.add(textRingMesh);
+
     group.rotation.set(0.2, -0.4, 0.1);
 
     let rafId = 0;
@@ -125,6 +157,7 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
       ring1.rotation.z = clock * 1.2;
       ring2.rotation.z = -clock * 0.9;
       ring1.rotation.y = Math.sin(clock * 0.8) * 0.3;
+      textTex.offset.x = clock * 0.08;
 
       barMeshes.forEach((bar) => {
         const idx = bar.userData.index;
@@ -151,6 +184,9 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
       ringGeo2.dispose();
       glassMat.dispose();
       barGeo.dispose();
+      textRingGeo.dispose();
+      textRingMat.dispose();
+      textTex.dispose();
       renderer.dispose();
     };
   }, [size]);
