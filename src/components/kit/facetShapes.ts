@@ -149,38 +149,6 @@ const ring = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   };
 };
 
-const createLogoTextTexture = (text: string, repeatCount = 2) => {
-  if (typeof document === "undefined") return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = 2048;
-  canvas.height = 256;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "rgba(12, 30, 48, 0.45)";
-  ctx.fillRect(0, 32, canvas.width, 192);
-
-  ctx.font = "900 110px 'Inter Tight', 'Big Shoulders Display', sans-serif";
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  ctx.shadowColor = "#3fa7c9";
-  ctx.shadowBlur = 26;
-
-  const phrase = (text.toUpperCase() + "   ✦   ").repeat(repeatCount);
-  ctx.fillText(phrase, canvas.width / 2, canvas.height / 2);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.repeat.set(1, 1);
-  texture.needsUpdate = true;
-  return texture;
-};
-
 const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   const g = new THREE.Group();
   const parts: THREE.Group[] = [];
@@ -226,52 +194,6 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
   parts.push(barPart);
   g.add(barPart);
 
-  const ringTextTexture = createLogoTextTexture("ACOUSTIC WAVE", 2);
-  let textRingMesh: THREE.Mesh | null = null;
-  if (ringTextTexture) {
-    const textMat = new THREE.MeshStandardMaterial({
-      map: ringTextTexture,
-      transparent: true,
-      opacity: 0.95,
-      side: THREE.DoubleSide,
-      roughness: 0.15,
-      metalness: 0.8,
-      emissive: new THREE.Color(0x3fa7c9),
-      emissiveMap: ringTextTexture,
-      emissiveIntensity: 0.7,
-    });
-    const textCylinderGeo = new THREE.CylinderGeometry(1.45, 1.45, 0.3, 64, 1, true);
-    textRingMesh = new THREE.Mesh(textCylinderGeo, textMat);
-    textRingMesh.rotation.x = 0.2;
-    textRingMesh.rotation.z = -0.1;
-    const textPart = fly(textRingMesh);
-    parts.push(textPart);
-    g.add(textPart);
-  }
-
-  const frontTextTexture = createLogoTextTexture("ACOUSTIC WAVE", 1);
-  let frontPlaqueMesh: THREE.Mesh | null = null;
-  if (frontTextTexture) {
-    const frontMat = new THREE.MeshStandardMaterial({
-      map: frontTextTexture,
-      transparent: true,
-      opacity: 0.98,
-      side: THREE.DoubleSide,
-      roughness: 0.1,
-      metalness: 0.9,
-      emissive: new THREE.Color(0xc8f2ff),
-      emissiveMap: frontTextTexture,
-      emissiveIntensity: 0.95,
-    });
-    const plaqueGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.26, 32, 1, true, -Math.PI / 2.8, (2 * Math.PI) / 2.8);
-    frontPlaqueMesh = new THREE.Mesh(plaqueGeo, frontMat);
-    frontPlaqueMesh.position.set(0, -0.62, 0.25);
-    frontPlaqueMesh.rotation.x = -0.15;
-    const plaquePart = fly(frontPlaqueMesh);
-    parts.push(plaquePart);
-    g.add(plaquePart);
-  }
-
   const object = normalise(g);
 
   return {
@@ -281,19 +203,6 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
       const pulse = Math.sin(t * 3.5) * 0.08 + b * 0.25;
       coreGroup.scale.setScalar(1 + pulse);
       coreInnerRing.rotation.z = t * 0.8;
-
-      if (ringTextTexture) {
-        ringTextTexture.offset.x = t * 0.06;
-      }
-
-      if (textRingMesh) {
-        textRingMesh.rotation.y = t * 0.15;
-        textRingMesh.scale.setScalar(1 + b * 0.2);
-      }
-
-      if (frontPlaqueMesh) {
-        frontPlaqueMesh.position.z = 0.25 + Math.sin(t * 2) * 0.05 + b * 0.15;
-      }
 
       waveRings.forEach((ringMesh, idx) => {
         const speed = (idx % 2 === 0 ? 1 : -1) * (0.3 + idx * 0.12);
