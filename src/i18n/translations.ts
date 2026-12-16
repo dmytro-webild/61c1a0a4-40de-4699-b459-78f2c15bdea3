@@ -28,8 +28,8 @@ export const translations = {
     },
     hero: {
       tag: "Acoustic Panels",
-      titleLine1: "Precision Acoustique",
-      titleLine2: "pour des Espaces modernes",
+      titleLine1: "Precision Acoustics",
+      titleLine2: "for Modern Spaces",
       primaryButton: "Explore Products",
       statement: "Engineered for pure acoustic clarity.",
       label: "Acoustic Solutions",
