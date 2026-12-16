@@ -1,4 +1,4 @@
-export type Language = 'en' | 'fr' | 'es' | 'de';
+export type Language = 'en' | 'fr' | 'es' | 'de' | 'it';
 
 export interface LanguageOption {
   code: Language;
@@ -12,6 +12,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
   { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
   { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪' },
+  { code: 'it', name: 'Italian', nativeName: 'Italiano', flag: '🇮🇹' },
 ];
 
 export const translations = {
@@ -725,6 +726,184 @@ export const translations = {
       faqLink: "Häufige Fragen",
       contactLink: "Kontaktieren Sie uns",
       copyright: "© 2026 AcousticWave Solutions. Alle Rechte vorbehalten.",
+    },
+  },
+  it: {
+    nav: {
+      home: "Home",
+      products: "Prodotti",
+      sound: "Suono",
+      engineering: "Ingegneria",
+      faq: "FAQ",
+      contact: "Contatto",
+      getQuote: "Preventivo",
+    },
+    hero: {
+      tag: "Pannelli Acustici",
+      titleLine1: "Acustica di Precisione",
+      titleLine2: "per Spazi Moderni",
+      primaryButton: "Esplora Prodotti",
+      statement: "Progettato per una pura chiarezza acustica.",
+      label: "Soluzioni Acustiche",
+      description: "Trasforma il tuo spazio con pannelli ad alta precisione progettati per il massimo controllo del suono.",
+    },
+    shop: {
+      tag: "Gamma Acustica",
+      title: "Soluzioni Acustiche di Qualità",
+      description: "Pannelli per l'assorbimento acustico ad alte prestazioni che combinano il controllo del suono da studio con eleganti finiture architettoniche.",
+      items: [
+        {
+          title: "Pannello Classico a Doghe",
+          meta: "Doghe in Legno",
+          imageAlt: "Foto di trama metallica",
+        },
+        {
+          title: "Pannello Acustico Tessile",
+          meta: "Tessuto Morbido",
+          imageAlt: "Sfondo nero con corda",
+        },
+        {
+          title: "Griglia Studio Esagonale",
+          meta: "Griglia in Schiuma",
+          imageAlt: "Trama di griglia metallica",
+        },
+        {
+          title: "Pannello Geometrico Modulare",
+          meta: "Modulo 3D",
+          imageAlt: "Sfondo astratto esagonale 3D",
+        },
+        {
+          title: "Assorbitore Studio Pro",
+          meta: "Alta Densità",
+          imageAlt: "Elementi gialli su sfondo nero",
+        },
+        {
+          title: "Superficie Architettonica",
+          meta: "Finitura Strutturata",
+          imageAlt: "Sfondo di pittura murale nera",
+        },
+      ],
+    },
+    sound: {
+      lines: ["SUONO PURO", "ZERO ECO"],
+    },
+    metrics: {
+      tag: "Risultati Comprovati",
+      title: "Perché Scegliere AcousticWave",
+      items: [
+        { value: "95%", label: "Massimo assorbimento acustico" },
+        { value: "500+", label: "Progetti completati" },
+        { value: "20+", label: "Anni di esperienza" },
+        { value: "100%", label: "Precisione su misura" },
+      ],
+    },
+    services: {
+      tag: "La Nostra Esperienza",
+      title: "Ingegneria Acustica Avanzata",
+      description: "Soluzioni di insonorizzazione su misura e pannelli acustici personalizzati per home studio, uffici open space e spazi commerciali.",
+      items: [
+        {
+          title: "Pannelli a Parete",
+          description: "Pannelli ad assorbimento acustico progettati per eliminare eco e riflessioni indesiderate.",
+          imageAlt: "Pezzo in ceramica su un bancone",
+        },
+        {
+          title: "Trattamenti a Soffitto",
+          description: "Elementi sospesi e isole acustiche che donano chiarezza e comfort acustico.",
+          imageAlt: "Scrivania minimalista vicino a una grande finestra",
+        },
+        {
+          title: "Progetti Personalizzati",
+          description: "Analisi acustiche e realizzazioni su misura adatte all'architettura unica del tuo ambiente.",
+          imageAlt: "Campioni di colore su marmo",
+        },
+      ],
+    },
+    testimonial: {
+      tag: "Testimonianze",
+      title: "Scelto dai Professionisti",
+      items: [
+        {
+          quote: "I pannelli di insonorizzazione hanno ridotto l'eco nella nostra sala di registrazione principale all'istante. La chiarezza del suono per il mixaggio è incredibile.",
+          name: "Chloe Okafor",
+          role: "Proprietaria di Studio",
+          imageAlt: "Professionista d'affari",
+        },
+        {
+          quote: "I pannelli AcousticWave hanno garantito un assorbimento acustico preciso e un design elegante per il nostro progetto di uffici commerciali.",
+          name: "Callum Patel",
+          role: "Architetto Commerciale",
+          imageAlt: "Uomo d'affari al lavoro in ufficio",
+        },
+        {
+          quote: "La precisione di ascolto della nostra regia è migliorata notevolmente dopo l'installazione di questi pannelli. Qualità davvero al top.",
+          name: "Jessica Walsh",
+          role: "Produttrice Musicale",
+          imageAlt: "Donna d'affari a braccia conserte",
+        },
+        {
+          quote: "Le finiture personalizzate si integrano perfettamente con il nostro interior design eliminando tutti gli echi fluttuanti.",
+          name: "Liam Foster",
+          role: "Interior Designer",
+          imageAlt: "Uomo d'affari al lavoro nel suo ufficio",
+        },
+      ],
+    },
+    faq: {
+      tag: "Supporto",
+      title: "Domande Frequenti",
+      description: "Trova risposte rapide alle domande comuni su installazione, materiali e prestazioni acustiche.",
+      items: [
+        {
+          title: "I pannelli acustici aiutano davvero con l'insonorizzazione?",
+          description: "I nostri pannelli assorbono le riflessioni sonore, riducendo drasticamente eco, riverbero e rumore ambientale in stanze, studio e spazi commerciali.",
+        },
+        {
+          title: "Come posso installare i pannelli AcousticWave sulla parete?",
+          description: "La maggior parte dei pannelli viene fornita con kit di montaggio o strisce adesive ad alta tenuta per un'installazione semplice su pareti e soffitti.",
+        },
+        {
+          title: "I vostri materiali acustici sono certificati antincendio per ambienti commerciali?",
+          description: "Sì, tutti i nostri materiali interni soddisfano gli standard di sicurezza antincendio per edifici pubblici e residenziali.",
+        },
+        {
+          title: "Posso ordinare dimensioni e finiture in tessuto personalizzate?",
+          description: "Assolutamente. Realizziamo soluzioni acustiche su misura in base alle dimensioni esatte della stanza, alle forme e ai colori dei tessuti preferiti.",
+        },
+        {
+          title: "Quale grado di assorbimento acustico raggiungono i vostri pannelli?",
+          description: "Progettati con un'anima ad alta densità, i nostri pannelli raggiungono fino al 95% di coefficiente di riduzione del rumore per il massimo controllo acustico.",
+        },
+      ],
+    },
+    contact: {
+      title: "Richiedi una Soluzione Acustica Personalizzata",
+      nameLabel: "Nome e Cognome",
+      namePlaceholder: "Inserisci il tuo nome completo",
+      emailLabel: "Indirizzo Email",
+      emailPlaceholder: "",
+      messageLabel: "Dettagli dello Spazio",
+      messagePlaceholder: "Descrivi la disposizione della stanza e le esigenze di controllo acustico",
+      buttonText: "Invia Richiesta",
+      sendingText: "Invio richiesta in corso...",
+      successText: "Grazie. Il nostro team acustico risponderà entro un giorno lavorativo.",
+      errorText: "Invio non riuscito. Per favore riprova.",
+      imageAlt: "Foto di trama metallica",
+    },
+    footer: {
+      note: "Pannelli acustici professionali e insonorizzazione progettati per home studio, uffici open space e spazi commerciali.",
+      productsTitle: "Prodotti",
+      panels: "Pannelli Acustici",
+      servicesLink: "Servizi di Ingegneria",
+      metricsLink: "Prestazioni e Metriche",
+      companyTitle: "Azienda",
+      featuredSolutions: "Soluzioni In Evidenza",
+      testimonialsLink: "Testimonianze Clienti",
+      quoteLink: "Richiedi un Preventivo",
+      supportTitle: "Supporto",
+      faqLink: "Domande Frequenti",
+      contactLink: "Contattaci",
+      copyright: "© 2026 AcousticWave Solutions. Tutti i diritti riservati.",
     },
   },
 };
