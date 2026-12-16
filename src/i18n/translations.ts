@@ -31,7 +31,7 @@ export const translations = {
       titleLine1: "Precision Acoustics",
       titleLine2: "for Modern Spaces",
       primaryButton: "Explore Products",
-      statement: "Engineered for pure acoustic clarity.",
+      statement: "Engineered for pure acoustic clarity",
       label: "Acoustic Solutions",
       description: "Transform your space with precision-engineered panels designed for ultimate sound control.",
     },
