@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import AcousticWaveLogo3D from "@/components/ui/AcousticWaveLogo3D";
+import LanguageSelector from "@/components/ui/LanguageSelector";
 
 type NavbarCrossMarkProps = {
   brand?: string;
@@ -43,7 +44,7 @@ export default function NavbarCrossMark({
           <AcousticWaveLogo3D size={24} className="size-6 text-accent" />
           <p className="whitespace-nowrap">{brand}</p>
         </a>
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           <nav aria-label="Navigation principale" className="flex items-center gap-6">
             {navItems.map((item) => (
               <a key={item.href + item.name} href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] transition-opacity duration-300 hover:opacity-60">
@@ -51,6 +52,7 @@ export default function NavbarCrossMark({
               </a>
             ))}
           </nav>
+          <LanguageSelector variant="dropdown" />
           {primaryButton && (
             <a href={primaryButton.href} className="btn-primary min-h-[2.375rem] px-5">
               {primaryButton.text}
@@ -86,6 +88,10 @@ export default function NavbarCrossMark({
               {primaryButton.text}
             </a>
           )}
+          <div className="mt-3 pt-3 border-t border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] px-1 flex flex-col gap-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground px-1">Language</p>
+            <LanguageSelector variant="pills" />
+          </div>
         </nav>
       </div>
     </header>

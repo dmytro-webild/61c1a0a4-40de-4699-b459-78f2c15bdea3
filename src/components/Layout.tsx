@@ -1,8 +1,11 @@
 import { Outlet } from "react-router-dom";
 import NavbarCrossMark from "@/components/navbars/NavbarCrossMark";
 import FooterGlowWordmark from "@/components/sections/footer/FooterGlowWordmark";
+import { useLanguage } from "@/i18n/useLanguage";
 
 export default function Layout() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
       <header data-webild-section="Header">
@@ -10,30 +13,34 @@ export default function Layout() {
           brand="AcousticWave Solutions"
           navItems={[
             {
-              name: "Accueil",
-              href: "#home"
+              name: t.nav.home,
+              href: "#home",
             },
             {
-              name: "Produits",
-              href: "#shop"
+              name: t.nav.products,
+              href: "#shop",
             },
             {
-              name: "Son",
-              href: "#sound"
+              name: t.nav.sound,
+              href: "#sound",
             },
             {
-              name: "Ingénierie",
-              href: "#services"
+              name: t.nav.engineering,
+              href: "#services",
             },
             {
-              name: "FAQ",
-              href: "#faq"
+              name: t.nav.faq,
+              href: "#faq",
             },
             {
-              name: "Contact",
-              href: "#contact"
-            }
+              name: t.nav.contact,
+              href: "#contact",
+            },
           ]}
+          primaryButton={{
+            text: t.nav.getQuote,
+            href: "#contact",
+          }}
         />
       </header>
       <main className="flex-grow" data-button="default" data-card="glass" data-pattern="none">
@@ -42,61 +49,58 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterGlowWordmark
           brand="AcousticWave Solutions"
-          note="Panneaux acoustiques professionnels et insonorisation conçus pour les studios à domicile, les bureaux ouverts et les espaces commerciaux."
+          note={t.footer.note}
           columns={[
             {
-              title: "Produits",
+              title: t.footer.productsTitle,
               links: [
                 {
-                  text: "Panneaux acoustiques",
-                  href: "#shop"
+                  text: t.footer.panels,
+                  href: "#shop",
                 },
                 {
-                  text: "Services d'ingénierie",
-                  href: "#services"
+                  text: t.footer.servicesLink,
+                  href: "#services",
                 },
                 {
-                  text: "Performances & métriques",
-                  href: "#metrics"
-                }
-              ]
+                  text: t.footer.metricsLink,
+                  href: "#metrics",
+                },
+              ],
             },
             {
-              title: "Entreprise",
+              title: t.footer.companyTitle,
               links: [
                 {
-                  text: "Solutions vedettes",
-                  href: "#shop"
+                  text: t.footer.featuredSolutions,
+                  href: "#shop",
                 },
                 {
-                  text: "Témoignages clients",
-                  href: "#testimonial"
+                  text: t.footer.testimonialsLink,
+                  href: "#testimonial",
                 },
                 {
-                  text: "Demande de devis",
-                  href: "#contact"
-                }
-              ]
+                  text: t.footer.quoteLink,
+                  href: "#contact",
+                },
+              ],
             },
             {
-              title: "Assistance",
+              title: t.footer.supportTitle,
               links: [
                 {
-                  text: "Foire aux questions",
-                  href: "#faq"
+                  text: t.footer.faqLink,
+                  href: "#faq",
                 },
                 {
-                  text: "Nous contacter",
-                  href: "#contact"
-                }
-              ]
-            }
+                  text: t.footer.contactLink,
+                  href: "#contact",
+                },
+              ],
+            },
           ]}
-          copyright="© 2026 AcousticWave Solutions. Tous droits réservés."
-          wordmark={[
-            "ACOUSTIC",
-            "WAVE"
-          ]}
+          copyright={t.footer.copyright}
+          wordmark={["ACOUSTIC", "WAVE"]}
         />
       </footer>
     </div>
