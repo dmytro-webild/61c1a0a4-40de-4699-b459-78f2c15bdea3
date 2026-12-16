@@ -18,6 +18,10 @@ export default function Layout() {
               href: "#shop"
             },
             {
+              name: "Sound",
+              href: "#sound"
+            },
+            {
               name: "Engineering",
               href: "#services"
             },

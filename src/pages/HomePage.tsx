@@ -1,5 +1,6 @@
 import HeroGlassCube from "@/components/sections/hero/HeroGlassCube";
 import GalleryGlassRail from "@/components/sections/gallery/GalleryGlassRail";
+import DotRepelText from "@/components/showcase/DotRepelText";
 import MetricsGiantCount from "@/components/sections/metrics/MetricsGiantCount";
 import ServicesGlassFacets from "@/components/sections/features/ServicesGlassFacets";
 import TestimonialGlassQuotes from "@/components/sections/testimonial/TestimonialGlassQuotes";
@@ -94,6 +95,15 @@ export default function HomePage() {
               imageAlt: "Black wall paint textured background",
               href: "#contact"
             }
+          ]}
+        />
+      </div>
+
+      <div id="sound" data-webild-section="DotRepelText" data-webild-section-id="DotRepelText-1" data-section="sound">
+        <DotRepelText
+          lines={[
+            "PURE SOUND",
+            "ZERO ECHO"
           ]}
         />
       </div>
