@@ -47,13 +47,16 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
     const group = new THREE.Group();
     scene.add(group);
 
-    // Glowing core
+    // Dark core
+    const darkCoreColor = accentColor.clone().multiplyScalar(0.12);
+    const darkEmissiveColor = midColor.clone().multiplyScalar(0.08);
+
     const coreMat = new THREE.MeshStandardMaterial({
-      color: accentColor,
-      emissive: midColor,
-      emissiveIntensity: 0.9,
-      roughness: 0.15,
-      metalness: 0.85,
+      color: darkCoreColor,
+      emissive: darkEmissiveColor,
+      emissiveIntensity: 0.15,
+      roughness: 0.4,
+      metalness: 0.9,
     });
     const coreGeo = new THREE.IcosahedronGeometry(0.22, 2);
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
