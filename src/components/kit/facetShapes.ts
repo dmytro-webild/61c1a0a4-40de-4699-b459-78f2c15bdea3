@@ -172,11 +172,11 @@ const createHexTileGeo = (radius: number, depth: number, bevel: number) => {
   return geom;
 };
 
-const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
+const acousticWave = (glass: THREE.Material): FacetBuilt => {
   const g = new THREE.Group();
   const parts: THREE.Group[] = [];
 
-  const hexGeo = createHexTileGeo(0.38, 0.16, 0.04);
+  const hexGeo = createHexTileGeo(0.56, 0.22, 0.05);
 
   // Derive blue, charcoal, and red panel materials matching ref-1.jpg
   const blueMat = glass.clone() as THREE.MeshPhysicalMaterial;
@@ -197,17 +197,16 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
   redMat.metalness = 0.2;
   redMat.clearcoat = 0.7;
 
-  // 15 Hexagonal panel positions derived from wall installation photo (ref-1.jpg)
+  // Hexagonal panel layout with central core deleted
   const hexLayout = [
     // Left cluster (blue wing + charcoal link)
     { x: -2.4, y: 0.75, z: 0.06, mat: blueMat },
     { x: -2.4, y: -0.75, z: 0.02, mat: blueMat },
     { x: -1.55, y: 0.0, z: 0.12, mat: charcoalMat },
 
-    // Center bridge (red node + blue & charcoal array)
+    // Center bridge (central core deleted)
     { x: -0.7, y: -0.55, z: 0.16, mat: redMat },
     { x: -0.7, y: 0.65, z: 0.04, mat: blueMat },
-    { x: 0.12, y: 0.1, z: 0.1, mat: charcoalMat },
     { x: 0.5, y: -0.85, z: 0.06, mat: blueMat },
 
     // Right cluster & branches (red node + blue & charcoal tiles)
@@ -222,10 +221,6 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
   ];
 
   const panelData: { mesh: THREE.Mesh; origX: number; origY: number; origZ: number; index: number }[] = [];
-
-  // Core acoustic glow node in center
-  const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 2), core);
-  g.add(coreMesh);
 
   hexLayout.forEach(({ x, y, z, mat }, idx) => {
     const mesh = new THREE.Mesh(hexGeo, mat);
@@ -243,10 +238,6 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
     object,
     parts,
     tick: (t, b) => {
-      const corePulse = Math.sin(t * 3.0) * 0.08 + b * 0.3;
-      coreMesh.scale.setScalar(1 + corePulse);
-      coreMesh.rotation.y = t * 0.4;
-
       panelData.forEach(({ mesh, origX, origY, origZ, index }) => {
         const wave = Math.sin(t * 2.8 + index * 0.45) * 0.06;
         const radialFactor = 1 + b * 0.38;
