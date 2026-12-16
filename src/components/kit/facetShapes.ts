@@ -149,6 +149,87 @@ const ring = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   };
 };
 
+const acousticDiscPanel = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
+  const g = new THREE.Group();
+  const parts: THREE.Group[] = [];
+
+  const discRadius = 1.35;
+  const discDepth = 0.22;
+
+  const profile: [number, number][] = [
+    [0.001, -discDepth / 2],
+    [discRadius - 0.08, -discDepth / 2],
+    [discRadius, -discDepth / 4],
+    [discRadius, discDepth / 4],
+    [discRadius - 0.08, discDepth / 2],
+    [0.001, discDepth / 2],
+  ];
+
+  const purpleFeltMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#6c3ba9"),
+    roughness: 0.75,
+    metalness: 0.1,
+  });
+
+  const discGeo = lathe(profile, 64);
+  const discMesh = new THREE.Mesh(discGeo, purpleFeltMat);
+
+  const innerCoreGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.04, 64);
+  const innerCoreMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#4a2278"),
+    roughness: 0.85,
+    metalness: 0.05,
+  });
+  const innerCore = new THREE.Mesh(innerCoreGeo, innerCoreMat);
+  innerCore.rotation.x = Math.PI / 2;
+  innerCore.position.z = discDepth / 2 + 0.01;
+
+  const nodeGeo = new THREE.IcosahedronGeometry(0.28, 3);
+  const nodeMesh = new THREE.Mesh(nodeGeo, core);
+  nodeMesh.position.z = discDepth / 2 + 0.15;
+
+  const soundRings: THREE.Mesh[] = [];
+  const ringRadii = [1.65, 2.05, 2.45];
+
+  ringRadii.forEach((r, idx) => {
+    const ringGeo = new THREE.TorusGeometry(r, 0.045, 16, 64);
+    const ringMesh = new THREE.Mesh(ringGeo, glass);
+    ringMesh.position.z = (idx - 1) * 0.08;
+    soundRings.push(ringMesh);
+    const part = fly(ringMesh);
+    parts.push(part);
+    g.add(part);
+  });
+
+  const panelGroup = new THREE.Group();
+  panelGroup.add(discMesh, innerCore, nodeMesh);
+  const panelPart = fly(panelGroup);
+  parts.push(panelPart);
+  g.add(panelPart);
+
+  g.rotation.set(0.2, -0.4, 0.1);
+
+  const object = normalise(g);
+
+  return {
+    object,
+    parts,
+    tick: (t, b) => {
+      panelGroup.rotation.z = Math.sin(t * 0.8) * 0.15;
+      panelGroup.scale.setScalar(1 + b * 0.12);
+
+      const pulse = Math.sin(t * 3) * 0.08 + b * 0.2;
+      nodeMesh.scale.setScalar(1 + pulse);
+
+      soundRings.forEach((ringMesh, idx) => {
+        const dir = idx % 2 === 0 ? 1 : -1;
+        ringMesh.rotation.z = t * 0.4 * dir;
+        ringMesh.scale.setScalar(1 + b * (0.15 + idx * 0.1) + Math.sin(t * 2.5 + idx) * 0.05);
+      });
+    },
+  };
+};
+
 const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   const g = new THREE.Group();
   const parts: THREE.Group[] = [];
@@ -222,6 +303,13 @@ const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt =
 };
 
 export const FACET_SHAPES: Record<string, FacetShapeDef> = {
+  acousticDiscPanel: {
+    id: "acousticDiscPanel",
+    label: "Circular Acoustic Panel",
+    alt: "A 3D circular purple velvet acoustic panel with concentric glass sound rings and glowing sound core node.",
+    industries: ["acoustic", "soundproofing", "audio", "studio", "panels"],
+    build: acousticDiscPanel,
+  },
   acousticWave: {
     id: "acousticWave",
     label: "Acoustic Wave",
