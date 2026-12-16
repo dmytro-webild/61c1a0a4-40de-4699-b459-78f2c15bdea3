@@ -10,19 +10,19 @@ export default function Layout() {
           brand="AcousticWave Solutions"
           navItems={[
             {
-              name: "Home",
+              name: "Accueil",
               href: "#home"
             },
             {
-              name: "Products",
+              name: "Produits",
               href: "#shop"
             },
             {
-              name: "Sound",
+              name: "Son",
               href: "#sound"
             },
             {
-              name: "Engineering",
+              name: "Ingénierie",
               href: "#services"
             },
             {
@@ -42,57 +42,57 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterGlowWordmark
           brand="AcousticWave Solutions"
-          note="Professional acoustic panels and soundproofing engineered for home studios, open offices, and commercial venues."
+          note="Panneaux acoustiques professionnels et insonorisation conçus pour les studios à domicile, les bureaux ouverts et les espaces commerciaux."
           columns={[
             {
-              title: "Products",
+              title: "Produits",
               links: [
                 {
-                  text: "Acoustic Panels",
+                  text: "Panneaux acoustiques",
                   href: "#shop"
                 },
                 {
-                  text: "Engineering Services",
+                  text: "Services d'ingénierie",
                   href: "#services"
                 },
                 {
-                  text: "Performance Metrics",
+                  text: "Performances & métriques",
                   href: "#metrics"
                 }
               ]
             },
             {
-              title: "Company",
+              title: "Entreprise",
               links: [
                 {
-                  text: "Featured Solutions",
+                  text: "Solutions vedettes",
                   href: "#shop"
                 },
                 {
-                  text: "Client Testimonials",
+                  text: "Témoignages clients",
                   href: "#testimonial"
                 },
                 {
-                  text: "Send Inquiry",
+                  text: "Demande de devis",
                   href: "#contact"
                 }
               ]
             },
             {
-              title: "Support",
+              title: "Assistance",
               links: [
                 {
-                  text: "Frequently Asked Questions",
+                  text: "Foire aux questions",
                   href: "#faq"
                 },
                 {
-                  text: "Get in Touch",
+                  text: "Nous contacter",
                   href: "#contact"
                 }
               ]
             }
           ]}
-          copyright="© 2026 AcousticWave Solutions. All rights reserved."
+          copyright="© 2026 AcousticWave Solutions. Tous droits réservés."
           wordmark={[
             "ACOUSTIC",
             "WAVE"

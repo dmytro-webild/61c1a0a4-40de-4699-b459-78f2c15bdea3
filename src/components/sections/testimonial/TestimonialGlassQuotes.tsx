@@ -79,10 +79,10 @@ const TestimonialGlassQuotes = ({
               <p aria-hidden="true" className="whitespace-pre text-muted-foreground">{` / ${pad(items.length)}`}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <button type="button" aria-label="Previous testimonial" disabled={current === 0} onClick={() => emblaApi?.scrollPrev()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
+              <button type="button" aria-label="Témoignage précédent" disabled={current === 0} onClick={() => emblaApi?.scrollPrev()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
                 <ArrowLeft className="size-4" strokeWidth={1.4} />
               </button>
-              <button type="button" aria-label="Next testimonial" disabled={current >= items.length - 1} onClick={() => emblaApi?.scrollNext()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
+              <button type="button" aria-label="Témoignage suivant" disabled={current >= items.length - 1} onClick={() => emblaApi?.scrollNext()} className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)] disabled:hover:text-foreground">
                 <ArrowRight className="size-4" strokeWidth={1.4} />
               </button>
             </div>

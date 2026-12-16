@@ -62,7 +62,7 @@ const Card = ({ item, index, total, progress }: CardProps) => {
               {item.description && <p className="max-w-[26rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
               {item.href && (
                 <a href={item.href} className="btn-link">
-                  {item.linkText ?? "Learn more"}
+                  {item.linkText ?? "En savoir plus"}
                   <svg viewBox="0 0 12 12" aria-hidden="true" className="size-2.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                     <path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.4" />
                   </svg>
