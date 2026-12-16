@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import FitText from "@/components/library/osmo/utilities/FitText";
+import AcousticWaveLogo3D from "@/components/ui/AcousticWaveLogo3D";
 
 type FooterGlowWordmarkProps = {
   brand?: string;
@@ -29,9 +30,7 @@ export default function FooterGlowWordmark({
         <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-10 pt-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-12">
           <div className="col-span-2 grid content-start gap-4 lg:col-span-5">
             <a href="#home" className="flex w-fit items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
-              <svg viewBox="0 0 12 12" aria-hidden="true" className="size-[13px]">
-                <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
+              <AcousticWaveLogo3D size={24} className="size-6 text-accent" />
               <p>{brand}</p>
             </a>
             {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-small)] leading-[1.35] text-muted-foreground">{note}</p>}

@@ -42,7 +42,7 @@ export default function HomePage() {
           statement="Engineered for pure acoustic clarity."
           label="Acoustic Solutions"
           description="Transform your space with precision panels engineered for sound control."
-          shape="cube"
+          shape="acousticWave"
           introDelay={1.3}
         />
       </div>
