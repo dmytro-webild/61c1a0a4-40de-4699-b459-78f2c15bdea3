@@ -8,7 +8,7 @@ type AcousticWaveLogo3DProps = {
   size?: number;
 };
 
-export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: AcousticWaveLogo3DProps) {
+export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: AcousticWaveLogo3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
       return geom;
     };
 
-    const hexGeo = createHexGeo(0.2, 0.08, 0.022);
+    const hexGeo = createHexGeo(0.32, 0.1, 0.028);
 
     // Materials based on ref-1.jpg (Blue, Dark Charcoal, Crimson Red)
     const blueMat = new THREE.MeshPhysicalMaterial({
@@ -99,17 +99,16 @@ export default function AcousticWaveLogo3D({ className = "size-7", size = 32 }: 
       clearcoatRoughness: 0.1,
     });
 
-    // 15 Hexagonal panel positions derived from acoustic panel wall photo
+    // Hexagonal panel layout with central core deleted
     const layout = [
       // Left cluster
       { x: -1.35, y: 0.42, z: 0.04, mat: blueMat },
       { x: -1.35, y: -0.42, z: 0.02, mat: blueMat },
       { x: -0.88, y: 0.0, z: 0.07, mat: charcoalMat },
 
-      // Center bridge
+      // Center bridge (central core deleted)
       { x: -0.41, y: -0.32, z: 0.09, mat: redMat },
       { x: -0.41, y: 0.38, z: 0.03, mat: blueMat },
-      { x: 0.06, y: 0.06, z: 0.05, mat: charcoalMat },
       { x: 0.28, y: -0.48, z: 0.04, mat: blueMat },
 
       // Right cluster & branches
