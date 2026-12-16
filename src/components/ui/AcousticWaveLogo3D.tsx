@@ -21,11 +21,11 @@ export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(size, size, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.2;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10);
-    camera.position.set(0, 0, 3.4);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 10);
+    camera.position.set(0, 0, 3.8);
 
     const getVarColor = (name: string, fallback: number) => {
       if (typeof window === "undefined") return new THREE.Color(fallback);
@@ -33,117 +33,191 @@ export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: 
       return val ? new THREE.Color(val) : new THREE.Color(fallback);
     };
 
-    const accentColor = getVarColor("--glass-glow", 0x127bf2);
-    const midColor = getVarColor("--glow-mid", 0x0055c4);
+    const accentColor = getVarColor("--text-accent", 0x127bf2);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
-    const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.5);
-    dirLight1.position.set(3, 4, 5);
-    const dirLight2 = new THREE.DirectionalLight(accentColor, 1.8);
-    dirLight2.position.set(-3, -2, 2);
-    const pointLight = new THREE.PointLight(midColor, 2.5, 6);
-    pointLight.position.set(0, 0, 2);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    const dirLight1 = new THREE.DirectionalLight(0xfff5ea, 2.8);
+    dirLight1.position.set(3.5, 4.5, 5);
+    const dirLight2 = new THREE.DirectionalLight(accentColor, 1.4);
+    dirLight2.position.set(-3.5, -2, 2.5);
+    const pointLight = new THREE.PointLight(0xffdfb3, 2.2, 7);
+    pointLight.position.set(0, 1, 2.5);
 
     scene.add(ambientLight, dirLight1, dirLight2, pointLight);
 
     const mainGroup = new THREE.Group();
     scene.add(mainGroup);
 
-    // Bevelled Hexagon Geometry
-    const createHexGeo = (radius: number, depth: number, bevel: number) => {
-      const shape = new THREE.Shape();
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3 + Math.PI / 6; // Pointy topped
-        const x = radius * Math.cos(a);
-        const y = radius * Math.sin(a);
-        if (i === 0) shape.moveTo(x, y);
-        else shape.lineTo(x, y);
-      }
-      shape.closePath();
+    // Architectural Frame Geometry (recessed skylight / baffle frame)
+    const createFrameGeo = (w: number, h: number, border: number, depth: number, radius: number) => {
+      const outerShape = new THREE.Shape();
+      const hw = w / 2;
+      const hh = h / 2;
+      const r = radius;
 
-      const geom = new THREE.ExtrudeGeometry(shape, {
+      outerShape.moveTo(-hw + r, -hh);
+      outerShape.lineTo(hw - r, -hh);
+      outerShape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+      outerShape.lineTo(hw, hh - r);
+      outerShape.quadraticCurveTo(hw, hh, hw - r, hh);
+      outerShape.lineTo(-hw + r, hh);
+      outerShape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+      outerShape.lineTo(-hw, -hh + r);
+      outerShape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+
+      const innerPath = new THREE.Path();
+      const ihw = hw - border;
+      const ihh = hh - border;
+      const ir = Math.max(0.01, r - border * 0.5);
+
+      innerPath.moveTo(-ihw + ir, -ihh);
+      innerPath.lineTo(ihw - ir, -ihh);
+      innerPath.quadraticCurveTo(ihw, -ihh, ihw, -ihh + ir);
+      innerPath.lineTo(ihw, ihh - ir);
+      innerPath.quadraticCurveTo(ihw, ihh, ihw - ir, ihh);
+      innerPath.lineTo(-ihw + ir, ihh);
+      innerPath.quadraticCurveTo(-ihw, ihh, -ihw, ihh - ir);
+      innerPath.lineTo(-ihw, -ihh + ir);
+      innerPath.quadraticCurveTo(-ihw, -ihh, -ihw + ir, -ihh);
+
+      outerShape.holes.push(innerPath);
+
+      const geom = new THREE.ExtrudeGeometry(outerShape, {
         depth,
         bevelEnabled: true,
-        bevelThickness: bevel,
-        bevelSize: bevel * 0.75,
+        bevelThickness: 0.03,
+        bevelSize: 0.02,
         bevelSegments: 3,
-        curveSegments: 1,
       });
       geom.center();
       return geom;
     };
 
-    const hexGeo = createHexGeo(0.32, 0.1, 0.028);
+    // Wavy Slat Geometry builder matching ref-1.jpg
+    const createWavySlatGeo = (
+      width: number,
+      height: number,
+      depth: number,
+      amplitude: number,
+      frequency: number,
+      phase: number
+    ) => {
+      const shape = new THREE.Shape();
+      const segments = 48;
+      const halfW = width / 2;
 
-    // Materials based on ref-1.jpg (Blue, Dark Charcoal, Crimson Red)
-    const blueMat = new THREE.MeshPhysicalMaterial({
-      color: 0x127bf2,
-      roughness: 0.28,
-      metalness: 0.2,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.1,
-      reflectivity: 0.8,
+      // Top edge curve
+      for (let i = 0; i <= segments; i++) {
+        const t = i / segments;
+        const x = -halfW + t * width;
+        const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+        const y = height / 2 + wave;
+        if (i === 0) shape.moveTo(x, y);
+        else shape.lineTo(x, y);
+      }
+
+      // Right end
+      const endT = 1;
+      const endWave = Math.sin(endT * Math.PI * frequency + phase) * amplitude + Math.cos(endT * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+      shape.lineTo(halfW, -height / 2 + endWave);
+
+      // Bottom edge curve
+      for (let i = segments; i >= 0; i--) {
+        const t = i / segments;
+        const x = -halfW + t * width;
+        const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+        const y = -height / 2 + wave;
+        shape.lineTo(x, y);
+      }
+
+      // Left end closure
+      const startWave = Math.sin(phase) * amplitude + Math.cos(phase * 0.7) * (amplitude * 0.3);
+      shape.lineTo(-halfW, height / 2 + startWave);
+
+      const geom = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.015,
+        bevelSegments: 3,
+        curveSegments: 32,
+      });
+      geom.center();
+      return geom;
+    };
+
+    // Frame Material - Clean architectural white / subtle cream finish
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0xf3f5f8,
+      roughness: 0.25,
+      metalness: 0.1,
     });
 
-    const charcoalMat = new THREE.MeshStandardMaterial({
-      color: 0x272c36,
-      roughness: 0.5,
-      metalness: 0.25,
+    // Natural Wood Acoustic Baffle Materials (Natural Blonde Oak, Honey Birch, Teak Finish)
+    const oakMat1 = new THREE.MeshPhysicalMaterial({
+      color: 0xdfb78c,
+      roughness: 0.36,
+      metalness: 0.08,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.15,
+      reflectivity: 0.6,
     });
 
-    const redMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd91438,
-      roughness: 0.3,
-      metalness: 0.2,
+    const oakMat2 = new THREE.MeshPhysicalMaterial({
+      color: 0xe6c59d,
+      roughness: 0.32,
+      metalness: 0.06,
       clearcoat: 0.5,
-      clearcoatRoughness: 0.1,
+      clearcoatRoughness: 0.12,
     });
 
-    // Hexagonal panel layout with central core deleted
-    const layout = [
-      // Left cluster
-      { x: -1.35, y: 0.42, z: 0.04, mat: blueMat },
-      { x: -1.35, y: -0.42, z: 0.02, mat: blueMat },
-      { x: -0.88, y: 0.0, z: 0.07, mat: charcoalMat },
-
-      // Center bridge (central core deleted)
-      { x: -0.41, y: -0.32, z: 0.09, mat: redMat },
-      { x: -0.41, y: 0.38, z: 0.03, mat: blueMat },
-      { x: 0.28, y: -0.48, z: 0.04, mat: blueMat },
-
-      // Right cluster & branches
-      { x: 0.53, y: 0.18, z: 0.06, mat: charcoalMat },
-      { x: 0.76, y: 0.62, z: 0.02, mat: blueMat },
-      { x: 0.82, y: -0.62, z: 0.04, mat: charcoalMat },
-      { x: 1.0, y: -0.14, z: 0.08, mat: redMat },
-      { x: 1.23, y: 0.38, z: 0.05, mat: blueMat },
-      { x: 1.29, y: -0.4, z: 0.03, mat: blueMat },
-      { x: 1.54, y: 0.82, z: 0.06, mat: charcoalMat },
-      { x: 1.6, y: -0.68, z: 0.02, mat: charcoalMat },
-    ];
-
-    const hexMeshes: { mesh: THREE.Mesh; origX: number; origY: number; origZ: number }[] = [];
-    const hexGroup = new THREE.Group();
-
-    layout.forEach(({ x, y, z, mat }) => {
-      const mesh = new THREE.Mesh(hexGeo, mat);
-      mesh.position.set(x, y, z);
-      hexMeshes.push({ mesh, origX: x, origY: y, origZ: z });
-      hexGroup.add(mesh);
+    const teakMat = new THREE.MeshPhysicalMaterial({
+      color: 0xcf9b67,
+      roughness: 0.4,
+      metalness: 0.1,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.18,
     });
 
-    // Center layout group
-    const box = new THREE.Box3().setFromObject(hexGroup);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    hexGroup.position.sub(center);
+    // Build Architectural Frame
+    const frameGeo = createFrameGeo(2.5, 1.55, 0.15, 0.18, 0.32);
+    const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+    frameMesh.position.z = -0.05;
 
-    // Scale to fit canvas
-    const fitScale = 0.62;
-    hexGroup.scale.setScalar(fitScale);
+    const logoGroup = new THREE.Group();
+    logoGroup.add(frameMesh);
 
-    mainGroup.add(hexGroup);
-    mainGroup.rotation.set(0.15, -0.25, 0.05);
+    // Build 8 Parallel Wavy Acoustic Panel Slats
+    const slatCount = 8;
+    const slatWidth = 2.15;
+    const slatHeight = 0.095;
+    const slatDepth = 0.22;
+    const slatSpacing = 1.22 / (slatCount - 1);
+    const startY = 0.61;
+
+    const slats: { mesh: THREE.Mesh; origY: number; origZ: number; phase: number; index: number }[] = [];
+    const woodMats = [oakMat1, oakMat2, teakMat];
+
+    for (let i = 0; i < slatCount; i++) {
+      const phase = i * 0.48;
+      const slatGeo = createWavySlatGeo(slatWidth, slatHeight, slatDepth, 0.11, 2.2, phase);
+      const mat = woodMats[i % woodMats.length];
+      const mesh = new THREE.Mesh(slatGeo, mat);
+
+      const y = startY - i * slatSpacing;
+      const z = 0.04 + Math.sin(i * 0.7) * 0.02;
+      mesh.position.set(0, y, z);
+
+      slats.push({ mesh, origY: y, origZ: z, phase, index: i });
+      logoGroup.add(mesh);
+    }
+
+    // Scale & Position
+    const fitScale = 0.72;
+    logoGroup.scale.setScalar(fitScale);
+
+    mainGroup.add(logoGroup);
+    mainGroup.rotation.set(0.35, -0.32, 0.08);
 
     let rafId = 0;
     let isHovered = false;
@@ -165,24 +239,21 @@ export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: 
     let expandFactor = 0;
 
     const render = () => {
-      if (!reduced) clock += 0.016 * (isHovered ? 2.0 : 1.0);
+      if (!reduced) clock += 0.016 * (isHovered ? 1.8 : 1.0);
 
-      const targetExpand = isHovered ? 0.25 : 0;
+      const targetExpand = isHovered ? 1.0 : 0.0;
       expandFactor += (targetExpand - expandFactor) * 0.08;
 
-      hexMeshes.forEach(({ mesh, origX, origY, origZ }, idx) => {
-        const wave = Math.sin(clock * 2.5 + idx * 0.5) * 0.03;
-        const radialX = origX * (1 + expandFactor);
-        const radialY = origY * (1 + expandFactor);
-
-        mesh.position.x = radialX;
-        mesh.position.y = radialY;
-        mesh.position.z = origZ + wave + expandFactor * 0.15;
-        mesh.rotation.z = Math.sin(clock * 1.5 + idx) * 0.05 * expandFactor;
+      slats.forEach(({ mesh, origY, origZ, phase, index }) => {
+        const wave = Math.sin(clock * 2.2 + phase) * (0.025 + expandFactor * 0.04);
+        mesh.position.y = origY + Math.sin(clock * 1.6 + index * 0.5) * (0.01 + expandFactor * 0.02);
+        mesh.position.z = origZ + wave + expandFactor * 0.08 * Math.sin(index * 0.8);
+        mesh.rotation.x = Math.sin(clock * 1.4 + phase) * (0.03 + expandFactor * 0.08);
       });
 
-      mainGroup.rotation.y += (isHovered ? 0.6 : 0.25) * 0.01;
-      mainGroup.rotation.x = Math.sin(clock * 0.8) * 0.08 + 0.12;
+      mainGroup.rotation.y = -0.32 + Math.sin(clock * 0.6) * 0.06 + expandFactor * 0.25;
+      mainGroup.rotation.x = 0.35 + Math.cos(clock * 0.5) * 0.04 - expandFactor * 0.15;
+      mainGroup.rotation.z = 0.08 + Math.sin(clock * 0.4) * 0.03;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(render);
@@ -196,10 +267,12 @@ export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: 
         parentLink.removeEventListener("mouseenter", onMouseEnter);
         parentLink.removeEventListener("mouseleave", onMouseLeave);
       }
-      hexGeo.dispose();
-      blueMat.dispose();
-      charcoalMat.dispose();
-      redMat.dispose();
+      frameGeo.dispose();
+      slats.forEach((s) => s.mesh.geometry.dispose());
+      frameMat.dispose();
+      oakMat1.dispose();
+      oakMat2.dispose();
+      teakMat.dispose();
       renderer.dispose();
     };
   }, [size]);
@@ -210,7 +283,7 @@ export default function AcousticWaveLogo3D({ className = "size-8", size = 36 }: 
         ref={canvasRef}
         width={size}
         height={size}
-        aria-label="3D Hexagonal Acoustic Panel Logo"
+        aria-label="3D Wavy Acoustic Panel Logo"
         role="img"
         className="size-full object-contain"
       />
