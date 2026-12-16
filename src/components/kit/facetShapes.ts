@@ -149,7 +149,86 @@ const ring = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   };
 };
 
+const acousticWave = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
+  const g = new THREE.Group();
+  const parts: THREE.Group[] = [];
+
+  const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 3), core);
+  const coreInnerRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.045, 16, 48), core);
+  const coreGroup = new THREE.Group();
+  coreGroup.add(coreMesh, coreInnerRing);
+  g.add(coreGroup);
+
+  const ringAngles = [0, Math.PI / 4, -Math.PI / 4];
+  const ringRadii = [0.85, 1.25, 1.65];
+  const waveRings: THREE.Mesh[] = [];
+
+  ringRadii.forEach((radius, idx) => {
+    const ringGeo = new THREE.TorusGeometry(radius, 0.065, 16, 64);
+    const ringMesh = new THREE.Mesh(ringGeo, glass);
+    ringMesh.rotation.x = Math.PI / 2 + ringAngles[idx] * 0.4;
+    ringMesh.rotation.y = ringAngles[idx];
+    waveRings.push(ringMesh);
+    const part = fly(ringMesh);
+    parts.push(part);
+    g.add(part);
+  });
+
+  const barGroup = new THREE.Group();
+  const barMeshes: THREE.Mesh[] = [];
+  const barCount = 9;
+  const barWidth = 0.08;
+  const barDepth = 0.08;
+
+  for (let i = 0; i < barCount; i++) {
+    const norm = (i / (barCount - 1)) * 2 - 1;
+    const baseHeight = 0.4 + 0.65 * Math.cos(norm * Math.PI * 0.7);
+    const geo = new THREE.BoxGeometry(barWidth, baseHeight, barDepth);
+    const mesh = new THREE.Mesh(geo, glass);
+    mesh.position.x = norm * 1.5;
+    mesh.userData = { norm, baseHeight, index: i };
+    barMeshes.push(mesh);
+    barGroup.add(mesh);
+  }
+  const barPart = fly(barGroup);
+  parts.push(barPart);
+  g.add(barPart);
+
+  const object = normalise(g);
+
+  return {
+    object,
+    parts,
+    tick: (t, b) => {
+      const pulse = Math.sin(t * 3.5) * 0.08 + b * 0.25;
+      coreGroup.scale.setScalar(1 + pulse);
+      coreInnerRing.rotation.z = t * 0.8;
+
+      waveRings.forEach((ringMesh, idx) => {
+        const speed = (idx % 2 === 0 ? 1 : -1) * (0.3 + idx * 0.12);
+        ringMesh.rotation.z = t * speed;
+        ringMesh.scale.setScalar(1 + b * (0.15 + idx * 0.12));
+      });
+
+      barMeshes.forEach((bar) => {
+        const { norm, baseHeight, index } = bar.userData;
+        const wave = Math.sin(t * 4 + index * 0.6) * 0.25;
+        const currentH = baseHeight * (1 + wave * 0.4) + b * 0.3;
+        bar.scale.y = currentH / baseHeight;
+        bar.position.z = Math.sin(t * 2 + norm * 2) * 0.1 + b * 0.2;
+      });
+    },
+  };
+};
+
 export const FACET_SHAPES: Record<string, FacetShapeDef> = {
+  acousticWave: {
+    id: "acousticWave",
+    label: "Acoustic Wave",
+    alt: "A 3D acoustic wave logo with concentric glass sound rings, glowing core node, and frequency equalizer bars. Hover or tap to expand.",
+    industries: ["acoustic", "soundproofing", "audio", "music", "studio", "engineering"],
+    build: acousticWave,
+  },
   cube: {
     id: "cube",
     label: "Cube",

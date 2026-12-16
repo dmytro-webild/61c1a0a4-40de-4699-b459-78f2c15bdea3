@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import AcousticWaveLogo3D from "@/components/ui/AcousticWaveLogo3D";
 
 type NavbarCrossMarkProps = {
   brand?: string;
@@ -39,9 +40,7 @@ export default function NavbarCrossMark({
       <motion.div aria-hidden="true" style={{ opacity: open ? 1 : shade }} className="absolute inset-0 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-[14px]" />
       <div className="relative mx-auto flex h-[3.75rem] w-[var(--container)] items-center justify-between gap-6">
         <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
-          <svg viewBox="0 0 12 12" aria-hidden="true" className="size-[13px]">
-            <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.6" />
-          </svg>
+          <AcousticWaveLogo3D size={24} className="size-6 text-accent" />
           <p className="whitespace-nowrap">{brand}</p>
         </a>
         <div className="hidden items-center gap-7 lg:flex">
