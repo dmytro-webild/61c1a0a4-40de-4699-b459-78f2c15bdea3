@@ -13,12 +13,12 @@ type NavbarCrossMarkProps = {
 };
 
 export default function NavbarCrossMark({
-  brand = "Facet",
+  brand = "AcousticWave",
   navItems = [
-    { name: "Glass", href: "#home" },
-    { name: "Journal", href: "#journal" },
-    { name: "Studio", href: "#about" },
-    { name: "Shop", href: "#shop" },
+    { name: "Accueil", href: "#home" },
+    { name: "Produits", href: "#shop" },
+    { name: "Son", href: "#sound" },
+    { name: "Ingénierie", href: "#services" },
     { name: "Contact", href: "#contact" },
   ],
   primaryButton,
@@ -44,7 +44,7 @@ export default function NavbarCrossMark({
           <p className="whitespace-nowrap">{brand}</p>
         </a>
         <div className="hidden items-center gap-7 lg:flex">
-          <nav aria-label="Main" className="flex items-center gap-6">
+          <nav aria-label="Navigation principale" className="flex items-center gap-6">
             {navItems.map((item) => (
               <a key={item.href + item.name} href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] transition-opacity duration-300 hover:opacity-60">
                 {item.name}
@@ -59,7 +59,7 @@ export default function NavbarCrossMark({
         </div>
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="relative -mr-2 flex h-11 w-[2.875rem] cursor-pointer items-center justify-center lg:hidden"
@@ -72,7 +72,7 @@ export default function NavbarCrossMark({
         inert={!open}
         className={`absolute inset-x-0 top-full max-h-[calc(100svh-4.5rem)] overflow-y-auto pt-2 transition-[opacity,translate] duration-500 ease-[var(--ease-out)] lg:hidden ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}
       >
-        <nav aria-label="Mobile" className="mx-auto flex w-[var(--container)] flex-col rounded-[var(--radius-card)] border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-card p-2 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_10%,transparent)]">
+        <nav aria-label="Navigation mobile" className="mx-auto flex w-[var(--container)] flex-col rounded-[var(--radius-card)] border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-card p-2 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_10%,transparent)]">
           {navItems.map((item, i) => (
             <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className={`flex items-center justify-between rounded-[var(--radius)] px-3 py-3.5 text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] transition-colors duration-300 ${i < navItems.length - 1 ? "border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)]" : ""} hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]`}>
               {item.name}

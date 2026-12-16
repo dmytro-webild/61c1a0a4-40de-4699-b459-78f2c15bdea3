@@ -28,20 +28,20 @@ export default function HomePage() {
         <HeroGlassCube
           titleLines={[
             {
-              text: "Precision sound"
+              text: "Acoustique de précision"
             },
             {
-              text: "for modern spaces"
+              text: "pour espaces modernes"
             }
           ]}
           primaryButton={{
-            text: "Explore products",
+            text: "Explorer les produits",
             href: "#shop"
           }}
-          tag="Acoustic panels"
-          statement="Engineered for pure acoustic clarity."
-          label="Acoustic Solutions"
-          description="Transform your space with precision panels engineered for sound control."
+          tag="Panneaux acoustiques"
+          statement="Conçus pour une clarté acoustique pure."
+          label="Solutions Acoustiques"
+          description="Transformez votre espace avec des panneaux de précision conçus pour le contrôle du son."
           shape="acousticWave"
           introDelay={1.3}
         />
@@ -49,50 +49,50 @@ export default function HomePage() {
 
       <div id="shop" data-webild-section="GalleryGlassRail" data-webild-section-id="GalleryGlassRail-1" data-section="shop">
         <GalleryGlassRail
-          tag="Acoustic Line"
-          title="Premium Acoustic Solutions"
-          description="Engineered sound absorption panels combining studio-grade noise control with elegant architectural finishes."
+          tag="Gamme Acoustique"
+          title="Solutions acoustiques haut de gamme"
+          description="Panneaux d'absorption acoustique haute performance alliant insonorisation de qualité studio et finitions architecturales élégantes."
           items={[
             {
-              title: "Classic Slat Panel",
-              meta: "Wood Slat",
+              title: "Panneau à tasseaux classique",
+              meta: "Tasseaux bois",
               imageSrc: "https://img.b2bpic.net/free-photo/photo-metal-texture-pattern_58702-11723.jpg",
-              imageAlt: "Photo of metal texture pattern",
+              imageAlt: "Photo de motif de texture métallique",
               href: "#contact"
             },
             {
-              title: "Fabric Acoustic Tile",
-              meta: "Soft Fabric",
+              title: "Dalle acoustique textile",
+              meta: "Tissu doux",
               imageSrc: "https://img.b2bpic.net/free-photo/black-background-with-rope_23-2149872559.jpg",
-              imageAlt: "Black background with rope",
+              imageAlt: "Fond noir avec corde",
               href: "#contact"
             },
             {
-              title: "Hexagon Studio Grid",
-              meta: "Foam Grid",
+              title: "Grille studio hexagonale",
+              meta: "Grille mousse",
               imageSrc: "https://img.b2bpic.net/free-photo/metallic-grid-texture_1048-5586.jpg",
-              imageAlt: "Metallic grid texture",
+              imageAlt: "Texture de grille métallique",
               href: "#contact"
             },
             {
-              title: "Geometric Edge Panel",
-              meta: "Modular Tile",
+              title: "Panneau à bords géométriques",
+              meta: "Dalle modulaire",
               imageSrc: "https://img.b2bpic.net/free-photo/3d-geometric-abstract-hexagonal-wallpaper-background_1048-11520.jpg",
-              imageAlt: "3D Geometric Abstract Hexagonal Wallpaper Background",
+              imageAlt: "Fond abstrait géométrique hexagonal 3D",
               href: "#contact"
             },
             {
-              title: "Studio Pro Absorber",
-              meta: "High Density",
+              title: "Absorbeur Studio Pro",
+              meta: "Haute densité",
               imageSrc: "https://img.b2bpic.net/free-photo/yelllow-medications-black_1150-13905.jpg",
-              imageAlt: " yelllow medications in black",
+              imageAlt: "Éléments jaunes sur fond noir",
               href: "#contact"
             },
             {
-              title: "Architectural Surface",
-              meta: "Textured Finish",
+              title: "Surface architecturale",
+              meta: "Finition texturée",
               imageSrc: "https://img.b2bpic.net/free-photo/black-wall-paint-textured-background_53876-132998.jpg",
-              imageAlt: "Black wall paint textured background",
+              imageAlt: "Fond texturé de peinture murale noire",
               href: "#contact"
             }
           ]}
@@ -102,32 +102,32 @@ export default function HomePage() {
       <div id="sound" data-webild-section="DotRepelText" data-webild-section-id="DotRepelText-1" data-section="sound">
         <DotRepelText
           lines={[
-            "PURE SOUND",
-            "ZERO ECHO"
+            "SON PUR",
+            "ZÉRO ÉCHO"
           ]}
         />
       </div>
 
       <div id="metrics" data-webild-section="MetricsGiantCount" data-webild-section-id="MetricsGiantCount-1" data-section="metrics">
         <MetricsGiantCount
-          tag="Proven Results"
-          title="Why Choose AcousticWave"
+          tag="Résultats prouvés"
+          title="Pourquoi choisir AcousticWave"
           items={[
             {
               value: "95%",
-              label: "Peak sound absorption"
+              label: "Absorption acoustique maximale"
             },
             {
               value: "500+",
-              label: "Projects completed"
+              label: "Projets réalisés"
             },
             {
               value: "20+",
-              label: "Years of experience"
+              label: "Années d'expérience"
             },
             {
               value: "100%",
-              label: "Custom design precision"
+              label: "Précision sur mesure"
             }
           ]}
         />
@@ -135,30 +135,30 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesGlassFacets" data-webild-section-id="ServicesGlassFacets-1" data-section="services">
         <ServicesGlassFacets
-          tag="Why Us"
-          title="Unrivaled Acoustic Engineering"
-          description="Engineered soundproofing solutions and custom acoustic panels for home studios, offices, and commercial spaces."
+          tag="Notre expertise"
+          title="Ingénierie acoustique de pointe"
+          description="Solutions d'insonorisation sur mesure et panneaux acoustiques personnalisés pour studios résidentiels, bureaux et espaces commerciaux."
           items={[
             {
-              title: "Objects",
-              description: "Vases, bowls and weights in small runs of fifty.",
+              title: "Panneaux muraux",
+              description: "Panneaux d'absorption acoustique conçus pour éliminer les réverbérations et échos nuisibles.",
               imageSrc: "https://images.pexels.com/photos/1566308/pexels-photo-1566308.jpeg?auto=compress&w=900",
-              imageAlt: "A ceramic piece on a counter",
-              href: "#"
+              imageAlt: "Pièce céramique sur un comptoir",
+              href: "#contact"
             },
             {
-              title: "Lighting",
-              description: "Cast glass shades that colour a room from inside.",
+              title: "Traitement de plafond",
+              description: "Solutions d'isolation suspendues et îlots acoustiques apportant clarté et confort sonore.",
               imageSrc: "https://images.pexels.com/photos/9218551/pexels-photo-9218551.jpeg?auto=compress&w=900",
-              imageAlt: "A minimal desk by a big window",
-              href: "#"
+              imageAlt: "Bureau minimaliste près d'une grande fenêtre",
+              href: "#contact"
             },
             {
-              title: "Commissions",
-              description: "One piece, made for one space, from the first sketch.",
+              title: "Projets sur mesure",
+              description: "Études acoustiques et créations personnalisées adaptées à l'architecture unique de votre espace.",
               imageSrc: "https://images.pexels.com/photos/4968683/pexels-photo-4968683.jpeg?auto=compress&w=900",
-              imageAlt: "Colour swatches on marble",
-              href: "#"
+              imageAlt: "Échantillons de couleurs sur marbre",
+              href: "#contact"
             }
           ]}
         />
@@ -166,36 +166,36 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialGlassQuotes" data-webild-section-id="TestimonialGlassQuotes-1" data-section="testimonial">
         <TestimonialGlassQuotes
-          tag="Client Voices"
-          title="Trusted by Professionals"
+          tag="Témoignages"
+          title="La confiance des professionnels"
           items={[
             {
-              quote: "The soundproofing panels reduced reverberation in our main recording room instantly. Audio clarity for mixing is now phenomenal.",
+              quote: "Les panneaux d'insonorisation ont réduit la réverbération dans notre studio d'enregistrement principal instantanément. La clarté sonore pour le mixage est incroyable.",
               name: "Chloe Okafor",
-              role: "Studio Owner",
+              role: "Propriétaire de studio",
               imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-hispanic-business-person_23-2151099220.jpg",
-              imageAlt: "Middle aged hispanic business person"
+              imageAlt: "Professionnel d'origine hispanique"
             },
             {
-              quote: "AcousticWave panels delivered both precise acoustic absorption and sleek aesthetics for our flagship commercial office project.",
+              quote: "Les panneaux AcousticWave ont apporté une absorption acoustique précise et une esthétique élégante à notre projet de bureaux commerciaux.",
               name: "Callum Patel",
-              role: "Commercial Architect",
+              role: "Architecte commercial",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-businessman-working-office_23-2147848476.jpg",
-              imageAlt: "Close-up of a businessman working in office"
+              imageAlt: "Homme d'affaires travaillant dans un bureau"
             },
             {
-              quote: "Our studio monitoring accuracy improved dramatically after installing these engineered acoustic panels. Truly world-class quality.",
+              quote: "La précision d'écoute de notre studio s'est considérablement améliorée après l'installation de ces panneaux acoustiques. Une qualité vraiment exceptionnelle.",
               name: "Jessica Walsh",
-              role: "Music Producer",
+              role: "Productrice de musique",
               imageSrc: "https://img.b2bpic.net/free-photo/business-woman-standing-with-crossed-arms_23-2148095674.jpg",
-              imageAlt: "Business woman standing with crossed arms"
+              imageAlt: "Femme d'affaires debout les bras croisés"
             },
             {
-              quote: "The custom panel finishes integrated seamlessly into our design scheme while eliminating all harsh flutter echoes in the hall.",
+              quote: "Les finitions sur mesure s'intègrent parfaitement à notre concept de design tout en éliminant tous les échos flottants dans la salle.",
               name: "Liam Foster",
-              role: "Interior Designer",
+              role: "Designer d'intérieur",
               imageSrc: "https://img.b2bpic.net/free-photo/businessman-working-his-office-businessperson-professional-environment_482257-32761.jpg",
-              imageAlt: "Businessman working at his office. Businessperson in professional environment"
+              imageAlt: "Homme d'affaires travaillant dans son bureau"
             }
           ]}
         />
@@ -203,29 +203,29 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqCrossAccordion" data-webild-section-id="FaqCrossAccordion-1" data-section="faq">
         <FaqCrossAccordion
-          tag="Support"
-          title="Frequently Asked Questions"
-          description="Find quick answers to common questions about installation, material, and panel performance."
+          tag="Assistance"
+          title="Foire aux questions"
+          description="Trouvez des réponses rapides aux questions fréquentes sur l'installation, les matériaux et l'efficacité des panneaux."
           items={[
             {
-              title: "Do acoustic panels actually help with soundproofing?",
-              description: "Our panels absorb sound reflections, significantly reducing echo, reverberation, and room noise in homes, studios, and commercial spaces."
+              title: "Les panneaux acoustiques aident-ils réellement à l'insonorisation ?",
+              description: "Nos panneaux absorbent les réflexions sonores, réduisant considérablement l'écho, la réverbération et le bruit ambiant dans les logements, studios et locaux commerciaux."
             },
             {
-              title: "How do I install AcousticWave panels on my wall?",
-              description: "Most panels come complete with mounting hardware or heavy-duty adhesive backing for straightforward wall and ceiling installation."
+              title: "Comment installer les panneaux AcousticWave sur mon mur ?",
+              description: "La plupart des panneaux sont livrés avec les fixations nécessaires ou un adhésif haute résistance pour une installation simple aux murs et plafonds."
             },
             {
-              title: "Are your acoustic materials fire rated for commercial spaces?",
-              description: "All our acoustic panels meet standard fire safety certification requirements, making them safe for both public and residential environments."
+              title: "Vos matériaux acoustiques sont-ils certifiés anti-feu pour les espaces commerciaux ?",
+              description: "Tous nos panneaux acoustiques répondent aux normes de sécurité incendie en vigueur, ce qui les rend parfaitement sûrs pour les établissements publics et résidentiels."
             },
             {
-              title: "Can I order custom panel dimensions and fabric finishes?",
-              description: "Yes, we craft custom acoustic solutions tailored to your specific room dimensions, shape preferences, and architectural fabric colors."
+              title: "Puis-je commander des dimensions et des finitions en tissu sur mesure ?",
+              description: "Oui, nous concevons des solutions acoustiques personnalisées selon les dimensions exactes de votre pièce, vos préférences de formes et vos choix de couleurs de tissus."
             },
             {
-              title: "What sound absorption rating do your panels achieve?",
-              description: "Engineered with high-density cores, our acoustic panels absorb 95% of reflection to deliver optimal sound clarity across any space."
+              title: "Quel indice d'absorption acoustique vos panneaux atteignent-ils ?",
+              description: "Conçus avec un cœur à haute densité, nos panneaux acoustiques absorbent jusqu'à 95 % des réflexions pour offrir une clarté sonore optimale dans tout espace."
             }
           ]}
         />
@@ -233,33 +233,33 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactGlassForm" data-webild-section-id="ContactGlassForm-1" data-section="contact">
         <ContactGlassForm
-          title="Request Custom Acoustic Solution"
+          title="Demander une solution acoustique sur mesure"
           fields={[
             {
               name: "name",
-              label: "Full Name",
+              label: "Nom complet",
               type: "text",
-              placeholder: "Enter your full name"
+              placeholder: "Entrez votre nom complet"
             },
             {
               name: "email",
-              label: "Email Address",
+              label: "Adresse e-mail",
               type: "email",
-              placeholder: "you@example.com"
+              placeholder: ""
             },
             {
               name: "message",
-              label: "Space Details",
+              label: "Détails de votre espace",
               type: "textarea",
-              placeholder: "Describe room and noise control needs"
+              placeholder: "Décrivez votre pièce et vos besoins en contrôle acoustique"
             }
           ]}
-          buttonText="Send Inquiry"
-          successText="Thank you. Our acoustic team will reply within one business day."
+          buttonText="Envoyer la demande"
+          successText="Merci. Notre équipe acoustique vous répondra sous un jour ouvrable."
           imageSrc="https://img.b2bpic.net/free-photo/photo-metal-texture-pattern_58702-13928.jpg"
-          imageAlt="Photo of metal texture pattern"
-          sendingText="Sending inquiry..."
-          errorText="Submission failed. Please try again."
+          imageAlt="Photo de motif de texture métallique"
+          sendingText="Envoi de la demande en cours..."
+          errorText="Échec de l'envoi. Veuillez réessayer."
         />
       </div>
     </>

@@ -39,9 +39,9 @@ export default function SpatialCardSlider({
   items,
   curve = 30,
   autoplay = 0,
-  prevLabel = "Prev",
-  nextLabel = "Next",
-  ariaLabel = "Acoustic Panel Carousel",
+  prevLabel = "Préc",
+  nextLabel = "Suiv",
+  ariaLabel = "Carrousel de panneaux acoustiques",
   className,
 }: SpatialCardSliderProps) {
   const bleedRef = useRef<HTMLDivElement>(null);
@@ -229,7 +229,7 @@ export default function SpatialCardSlider({
             type="button"
             onClick={() => goRef.current(-1)}
             className="btn-secondary"
-            aria-label="Previous card"
+            aria-label="Carte précédente"
           >
             {prevLabel}
           </button>
@@ -254,7 +254,7 @@ export default function SpatialCardSlider({
             type="button"
             onClick={() => goRef.current(1)}
             className="btn-primary"
-            aria-label="Next card"
+            aria-label="Carte suivante"
           >
             {nextLabel}
           </button>
