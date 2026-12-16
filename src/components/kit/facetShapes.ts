@@ -149,24 +149,93 @@ const ring = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   };
 };
 
-const createHexTileGeo = (radius: number, depth: number, bevel: number) => {
+const createWavyBaffleSlatGeo = (
+  width: number,
+  height: number,
+  depth: number,
+  amplitude: number,
+  frequency: number,
+  phase: number
+) => {
   const shape = new THREE.Shape();
-  for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3 + Math.PI / 6; // Pointy topped
-    const x = radius * Math.cos(a);
-    const y = radius * Math.sin(a);
+  const segments = 48;
+  const halfW = width / 2;
+
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const x = -halfW + t * width;
+    const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+    const y = height / 2 + wave;
     if (i === 0) shape.moveTo(x, y);
     else shape.lineTo(x, y);
   }
-  shape.closePath();
+
+  const endT = 1;
+  const endWave = Math.sin(endT * Math.PI * frequency + phase) * amplitude + Math.cos(endT * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+  shape.lineTo(halfW, -height / 2 + endWave);
+
+  for (let i = segments; i >= 0; i--) {
+    const t = i / segments;
+    const x = -halfW + t * width;
+    const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
+    const y = -height / 2 + wave;
+    shape.lineTo(x, y);
+  }
+
+  const startWave = Math.sin(phase) * amplitude + Math.cos(phase * 0.7) * (amplitude * 0.3);
+  shape.lineTo(-halfW, height / 2 + startWave);
 
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelThickness: bevel,
-    bevelSize: bevel * 0.75,
-    bevelSegments: 4,
-    curveSegments: 1,
+    bevelThickness: 0.025,
+    bevelSize: 0.02,
+    bevelSegments: 3,
+    curveSegments: 32,
+  });
+  geom.center();
+  return geom;
+};
+
+const createBaffleFrameGeo = (w: number, h: number, border: number, depth: number, radius: number) => {
+  const outerShape = new THREE.Shape();
+  const hw = w / 2;
+  const hh = h / 2;
+  const r = radius;
+
+  outerShape.moveTo(-hw + r, -hh);
+  outerShape.lineTo(hw - r, -hh);
+  outerShape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+  outerShape.lineTo(hw, hh - r);
+  outerShape.quadraticCurveTo(hw, hh, hw - r, hh);
+  outerShape.lineTo(-hw + r, hh);
+  outerShape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+  outerShape.lineTo(-hw, -hh + r);
+  outerShape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+
+  const innerPath = new THREE.Path();
+  const ihw = hw - border;
+  const ihh = hh - border;
+  const ir = Math.max(0.01, r - border * 0.5);
+
+  innerPath.moveTo(-ihw + ir, -ihh);
+  innerPath.lineTo(ihw - ir, -ihh);
+  innerPath.quadraticCurveTo(ihw, -ihh, ihw, -ihh + ir);
+  innerPath.lineTo(ihw, ihh - ir);
+  innerPath.quadraticCurveTo(ihw, ihh, ihw - ir, ihh);
+  innerPath.lineTo(-ihw + ir, ihh);
+  innerPath.quadraticCurveTo(-ihw, ihh, -ihw, ihh - ir);
+  innerPath.lineTo(-ihw, -ihh + ir);
+  innerPath.quadraticCurveTo(-ihw, -ihh, -ihw + ir, -ihh);
+
+  outerShape.holes.push(innerPath);
+
+  const geom = new THREE.ExtrudeGeometry(outerShape, {
+    depth,
+    bevelEnabled: true,
+    bevelThickness: 0.04,
+    bevelSize: 0.03,
+    bevelSegments: 3,
   });
   geom.center();
   return geom;
@@ -176,61 +245,60 @@ const acousticWave = (glass: THREE.Material): FacetBuilt => {
   const g = new THREE.Group();
   const parts: THREE.Group[] = [];
 
-  const hexGeo = createHexTileGeo(0.56, 0.22, 0.05);
+  const oakMat1 = glass.clone() as THREE.MeshPhysicalMaterial;
+  oakMat1.color = new THREE.Color(0xdfb78c);
+  oakMat1.roughness = 0.35;
+  oakMat1.metalness = 0.08;
+  oakMat1.clearcoat = 0.45;
 
-  // Derive blue, charcoal, and red panel materials matching ref-1.jpg
-  const blueMat = glass.clone() as THREE.MeshPhysicalMaterial;
-  blueMat.color = new THREE.Color(0x127bf2);
-  blueMat.roughness = 0.22;
-  blueMat.metalness = 0.25;
-  blueMat.clearcoat = 0.8;
-  blueMat.clearcoatRoughness = 0.08;
+  const oakMat2 = glass.clone() as THREE.MeshPhysicalMaterial;
+  oakMat2.color = new THREE.Color(0xe6c59d);
+  oakMat2.roughness = 0.32;
+  oakMat2.metalness = 0.06;
+  oakMat2.clearcoat = 0.5;
 
-  const charcoalMat = glass.clone() as THREE.MeshPhysicalMaterial;
-  charcoalMat.color = new THREE.Color(0x242833);
-  charcoalMat.roughness = 0.48;
-  charcoalMat.metalness = 0.3;
+  const teakMat = glass.clone() as THREE.MeshPhysicalMaterial;
+  teakMat.color = new THREE.Color(0xcf9b67);
+  teakMat.roughness = 0.4;
+  teakMat.metalness = 0.1;
+  teakMat.clearcoat = 0.35;
 
-  const redMat = glass.clone() as THREE.MeshPhysicalMaterial;
-  redMat.color = new THREE.Color(0xd91438);
-  redMat.roughness = 0.25;
-  redMat.metalness = 0.2;
-  redMat.clearcoat = 0.7;
+  const frameMat = glass.clone() as THREE.MeshStandardMaterial;
+  frameMat.color = new THREE.Color(0xf3f5f8);
+  frameMat.roughness = 0.25;
 
-  // Hexagonal panel layout with central core deleted
-  const hexLayout = [
-    // Left cluster (blue wing + charcoal link)
-    { x: -2.4, y: 0.75, z: 0.06, mat: blueMat },
-    { x: -2.4, y: -0.75, z: 0.02, mat: blueMat },
-    { x: -1.55, y: 0.0, z: 0.12, mat: charcoalMat },
+  const frameGeo = createBaffleFrameGeo(3.4, 2.1, 0.2, 0.25, 0.45);
+  const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+  frameMesh.position.z = -0.06;
+  const framePart = fly(frameMesh);
+  parts.push(framePart);
+  g.add(framePart);
 
-    // Center bridge (central core deleted)
-    { x: -0.7, y: -0.55, z: 0.16, mat: redMat },
-    { x: -0.7, y: 0.65, z: 0.04, mat: blueMat },
-    { x: 0.5, y: -0.85, z: 0.06, mat: blueMat },
+  const slatCount = 9;
+  const slatWidth = 2.95;
+  const slatHeight = 0.12;
+  const slatDepth = 0.28;
+  const slatSpacing = 1.65 / (slatCount - 1);
+  const startY = 0.82;
 
-    // Right cluster & branches (red node + blue & charcoal tiles)
-    { x: 0.95, y: 0.32, z: 0.1, mat: charcoalMat },
-    { x: 1.35, y: 1.1, z: 0.03, mat: blueMat },
-    { x: 1.45, y: -1.1, z: 0.08, mat: charcoalMat },
-    { x: 1.8, y: -0.25, z: 0.14, mat: redMat },
-    { x: 2.2, y: 0.68, z: 0.08, mat: blueMat },
-    { x: 2.3, y: -0.72, z: 0.05, mat: blueMat },
-    { x: 2.75, y: 1.45, z: 0.11, mat: charcoalMat },
-    { x: 2.85, y: -1.2, z: 0.04, mat: charcoalMat },
-  ];
+  const woodMats = [oakMat1, oakMat2, teakMat];
+  const slatData: { mesh: THREE.Mesh; origY: number; origZ: number; phase: number; index: number }[] = [];
 
-  const panelData: { mesh: THREE.Mesh; origX: number; origY: number; origZ: number; index: number }[] = [];
+  for (let i = 0; i < slatCount; i++) {
+    const phase = i * 0.48;
+    const slatGeo = createWavyBaffleSlatGeo(slatWidth, slatHeight, slatDepth, 0.15, 2.2, phase);
+    const mat = woodMats[i % woodMats.length];
+    const mesh = new THREE.Mesh(slatGeo, mat);
 
-  hexLayout.forEach(({ x, y, z, mat }, idx) => {
-    const mesh = new THREE.Mesh(hexGeo, mat);
-    mesh.position.set(x, y, z);
-    panelData.push({ mesh, origX: x, origY: y, origZ: z, index: idx });
+    const y = startY - i * slatSpacing;
+    const z = 0.05 + Math.sin(i * 0.7) * 0.03;
+    mesh.position.set(0, y, z);
 
+    slatData.push({ mesh, origY: y, origZ: z, phase, index: i });
     const part = fly(mesh);
     parts.push(part);
     g.add(part);
-  });
+  }
 
   const object = normalise(g);
 
@@ -238,17 +306,14 @@ const acousticWave = (glass: THREE.Material): FacetBuilt => {
     object,
     parts,
     tick: (t, b) => {
-      panelData.forEach(({ mesh, origX, origY, origZ, index }) => {
-        const wave = Math.sin(t * 2.8 + index * 0.45) * 0.06;
-        const radialFactor = 1 + b * 0.38;
-        const targetX = origX * radialFactor;
-        const targetY = origY * radialFactor;
-        const targetZ = origZ + wave + b * 0.35;
-
-        mesh.position.set(targetX, targetY, targetZ);
-        mesh.rotation.z = Math.sin(t * 1.2 + index) * 0.04 + b * 0.15 * (index % 2 === 0 ? 1 : -1);
-        mesh.rotation.x = b * 0.2 * Math.cos(index);
+      slatData.forEach(({ mesh, origY, origZ, phase, index }) => {
+        const wave = Math.sin(t * 2.2 + phase) * (0.04 + b * 0.08);
+        const flyZ = b * 0.45 * (index % 2 === 0 ? 1 : -1);
+        mesh.position.y = origY + Math.sin(t * 1.5 + index) * 0.02 + b * 0.1 * (index - slatCount / 2);
+        mesh.position.z = origZ + wave + flyZ;
+        mesh.rotation.x = Math.sin(t * 1.4 + phase) * 0.04 + b * 0.2;
       });
+      frameMesh.position.z = -0.06 - b * 0.4;
     },
   };
 };
@@ -256,8 +321,8 @@ const acousticWave = (glass: THREE.Material): FacetBuilt => {
 export const FACET_SHAPES: Record<string, FacetShapeDef> = {
   acousticWave: {
     id: "acousticWave",
-    label: "3D Hexagonal Acoustic Panel Logo",
-    alt: "A 3D hexagonal acoustic panel logo composed of bevelled wall tiles in royal blue, crimson red, and dark charcoal felt finish. Hover or tap to expand.",
+    label: "3D Wavy Acoustic Panel Logo",
+    alt: "A 3D wavy acoustic panel ceiling installation with undulating wooden baffles in a modern architectural frame. Hover or tap to expand.",
     industries: ["acoustic", "soundproofing", "audio", "music", "studio", "engineering"],
     build: acousticWave,
   },
