@@ -12,15 +12,15 @@ type FooterGlowWordmarkProps = {
 };
 
 export default function FooterGlowWordmark({
-  brand = "Facet",
+  brand = "Acoustiwave",
   note = "Hand-cast glass objects, made in small runs in our Lisbon studio.",
   columns = [
     { title: "Shop", links: [{ text: "Glass", href: "#" }, { text: "Symbols", href: "#" }, { text: "Editions", href: "#" }] },
     { title: "Studio", links: [{ text: "About", href: "#" }, { text: "Journal", href: "#" }, { text: "Contact", href: "#" }] },
     { title: "Follow", links: [{ text: "Instagram", href: "#" }, { text: "Pinterest", href: "#" }] },
   ],
-  copyright = "© 2026 Facet Studio",
-  wordmark = ["Facet", "27"],
+  copyright = "© 2026 Acoustiwave. All rights reserved.",
+  wordmark = ["ACOUSTI", "WAVE"],
   className,
 }: FooterGlowWordmarkProps) {
   return (
@@ -29,8 +29,8 @@ export default function FooterGlowWordmark({
         <div className="h-px bg-border" />
         <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-10 pt-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-12">
           <div className="col-span-2 grid content-start gap-4 lg:col-span-5">
-            <a href="#home" className="flex w-fit items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
-              <AcousticWaveLogo3D size={24} className="size-6 text-accent" />
+            <a href="#home" className="flex w-fit items-center gap-2 text-[length:var(--text-small)] font-semibold uppercase tracking-[0.14em]">
+              <AcousticWaveLogo3D size={24} />
               <p>{brand}</p>
             </a>
             {note && <p className="max-w-[18.75rem] text-balance text-[length:var(--text-small)] leading-[1.35] text-muted-foreground">{note}</p>}

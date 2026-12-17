@@ -14,7 +14,7 @@ type NavbarCrossMarkProps = {
 };
 
 export default function NavbarCrossMark({
-  brand = "AcousticWave",
+  brand = "Acoustiwave",
   navItems = [
     { name: "Accueil", href: "#home" },
     { name: "Produits", href: "#shop" },
@@ -40,8 +40,8 @@ export default function NavbarCrossMark({
       />
       <motion.div aria-hidden="true" style={{ opacity: open ? 1 : shade }} className="absolute inset-0 border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-[14px]" />
       <div className="relative mx-auto flex h-[3.75rem] w-[var(--container)] items-center justify-between gap-6">
-        <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-small)] font-medium uppercase tracking-[0.14em]">
-          <AcousticWaveLogo3D size={24} className="size-6 text-accent" />
+        <a href="#home" className="flex items-center gap-2 text-[length:var(--text-small)] font-semibold uppercase tracking-[0.14em]">
+          <AcousticWaveLogo3D size={24} />
           <p className="whitespace-nowrap">{brand}</p>
         </a>
         <div className="hidden items-center gap-5 lg:flex">

@@ -10,7 +10,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="glass" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarCrossMark
-          brand="AcousticWave Solutions"
+          brand="Acoustiwave"
           navItems={[
             {
               name: t.nav.home,
@@ -48,7 +48,7 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterGlowWordmark
-          brand="AcousticWave Solutions"
+          brand="Acoustiwave"
           note={t.footer.note}
           columns={[
             {
