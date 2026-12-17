@@ -149,155 +149,54 @@ const ring = (glass: THREE.Material, core: THREE.Material): FacetBuilt => {
   };
 };
 
-const createWavyBaffleSlatGeo = (
-  width: number,
-  height: number,
-  depth: number,
-  amplitude: number,
-  frequency: number,
-  phase: number
-) => {
-  const shape = new THREE.Shape();
-  const segments = 48;
-  const halfW = width / 2;
-
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments;
-    const x = -halfW + t * width;
-    const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
-    const y = height / 2 + wave;
-    if (i === 0) shape.moveTo(x, y);
-    else shape.lineTo(x, y);
-  }
-
-  const endT = 1;
-  const endWave = Math.sin(endT * Math.PI * frequency + phase) * amplitude + Math.cos(endT * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
-  shape.lineTo(halfW, -height / 2 + endWave);
-
-  for (let i = segments; i >= 0; i--) {
-    const t = i / segments;
-    const x = -halfW + t * width;
-    const wave = Math.sin(t * Math.PI * frequency + phase) * amplitude + Math.cos(t * Math.PI * 1.5 + phase * 0.7) * (amplitude * 0.3);
-    const y = -height / 2 + wave;
-    shape.lineTo(x, y);
-  }
-
-  const startWave = Math.sin(phase) * amplitude + Math.cos(phase * 0.7) * (amplitude * 0.3);
-  shape.lineTo(-halfW, height / 2 + startWave);
-
-  const geom = new THREE.ExtrudeGeometry(shape, {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: 0.025,
-    bevelSize: 0.02,
-    bevelSegments: 3,
-    curveSegments: 32,
-  });
-  geom.center();
-  return geom;
-};
-
-const createBaffleFrameGeo = (w: number, h: number, border: number, depth: number, radius: number) => {
-  const outerShape = new THREE.Shape();
-  const hw = w / 2;
-  const hh = h / 2;
-  const r = radius;
-
-  outerShape.moveTo(-hw + r, -hh);
-  outerShape.lineTo(hw - r, -hh);
-  outerShape.quadraticCurveTo(hw, -hh, hw, -hh + r);
-  outerShape.lineTo(hw, hh - r);
-  outerShape.quadraticCurveTo(hw, hh, hw - r, hh);
-  outerShape.lineTo(-hw + r, hh);
-  outerShape.quadraticCurveTo(-hw, hh, -hw, hh - r);
-  outerShape.lineTo(-hw, -hh + r);
-  outerShape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-
-  const innerPath = new THREE.Path();
-  const ihw = hw - border;
-  const ihh = hh - border;
-  const ir = Math.max(0.01, r - border * 0.5);
-
-  innerPath.moveTo(-ihw + ir, -ihh);
-  innerPath.lineTo(ihw - ir, -ihh);
-  innerPath.quadraticCurveTo(ihw, -ihh, ihw, -ihh + ir);
-  innerPath.lineTo(ihw, ihh - ir);
-  innerPath.quadraticCurveTo(ihw, ihh, ihw - ir, ihh);
-  innerPath.lineTo(-ihw + ir, ihh);
-  innerPath.quadraticCurveTo(-ihw, ihh, -ihw, ihh - ir);
-  innerPath.lineTo(-ihw, -ihh + ir);
-  innerPath.quadraticCurveTo(-ihw, -ihh, -ihw + ir, -ihh);
-
-  outerShape.holes.push(innerPath);
-
-  const geom = new THREE.ExtrudeGeometry(outerShape, {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: 0.04,
-    bevelSize: 0.03,
-    bevelSegments: 3,
-  });
-  geom.center();
-  return geom;
-};
-
 const acousticWave = (glass: THREE.Material): FacetBuilt => {
   const g = new THREE.Group();
   const parts: THREE.Group[] = [];
 
-  const oakMat1 = glass.clone() as THREE.MeshPhysicalMaterial;
-  oakMat1.color = new THREE.Color(0xdfb78c);
-  oakMat1.roughness = 0.35;
-  oakMat1.metalness = 0.08;
-  oakMat1.clearcoat = 0.45;
+  const goldAmberMat = (glass.clone() as THREE.MeshPhysicalMaterial);
+  goldAmberMat.color = new THREE.Color(0xf59e0b);
+  goldAmberMat.emissive = new THREE.Color(0x78350f);
+  goldAmberMat.emissiveIntensity = 0.38;
+  goldAmberMat.roughness = 0.18;
+  goldAmberMat.metalness = 0.12;
+  goldAmberMat.clearcoat = 0.95;
+  goldAmberMat.clearcoatRoughness = 0.06;
 
-  const oakMat2 = glass.clone() as THREE.MeshPhysicalMaterial;
-  oakMat2.color = new THREE.Color(0xe6c59d);
-  oakMat2.roughness = 0.32;
-  oakMat2.metalness = 0.06;
-  oakMat2.clearcoat = 0.5;
+  const barCount = 44;
+  const totalWidth = 3.8;
+  const spacing = totalWidth / (barCount - 1);
+  const startX = -totalWidth / 2;
 
-  const teakMat = glass.clone() as THREE.MeshPhysicalMaterial;
-  teakMat.color = new THREE.Color(0xcf9b67);
-  teakMat.roughness = 0.4;
-  teakMat.metalness = 0.1;
-  teakMat.clearcoat = 0.35;
+  const getEnvelopeHeight = (xNorm: number) => {
+    const lobe1 = Math.exp(-Math.pow((xNorm - 0.21) / 0.085, 2)) * 0.52;
+    const lobe2 = Math.exp(-Math.pow((xNorm - 0.50) / 0.09, 2)) * 1.00;
+    const lobe3 = Math.exp(-Math.pow((xNorm - 0.79) / 0.08, 2)) * 0.64;
 
-  const frameMat = glass.clone() as THREE.MeshStandardMaterial;
-  frameMat.color = new THREE.Color(0xf3f5f8);
-  frameMat.roughness = 0.25;
+    const envelope = Math.max(lobe1, lobe2, lobe3, 0.035);
+    return Math.max(0.06, envelope * 1.32);
+  };
 
-  const frameGeo = createBaffleFrameGeo(3.4, 2.1, 0.2, 0.25, 0.45);
-  const frameMesh = new THREE.Mesh(frameGeo, frameMat);
-  frameMesh.position.z = -0.06;
-  const framePart = fly(frameMesh);
-  parts.push(framePart);
-  g.add(framePart);
+  const barData: { mesh: THREE.Mesh; origX: number; origZ: number; phase: number; index: number; baseLen: number }[] = [];
 
-  const slatCount = 9;
-  const slatWidth = 2.95;
-  const slatHeight = 0.12;
-  const slatDepth = 0.28;
-  const slatSpacing = 1.65 / (slatCount - 1);
-  const startY = 0.82;
+  for (let i = 0; i < barCount; i++) {
+    const xNorm = i / (barCount - 1);
+    const totalH = getEnvelopeHeight(xNorm);
 
-  const woodMats = [oakMat1, oakMat2, teakMat];
-  const slatData: { mesh: THREE.Mesh; origY: number; origZ: number; phase: number; index: number }[] = [];
+    const radius = 0.032;
+    const capLen = Math.max(0.001, totalH - radius * 2);
 
-  for (let i = 0; i < slatCount; i++) {
-    const phase = i * 0.48;
-    const slatGeo = createWavyBaffleSlatGeo(slatWidth, slatHeight, slatDepth, 0.15, 2.2, phase);
-    const mat = woodMats[i % woodMats.length];
-    const mesh = new THREE.Mesh(slatGeo, mat);
+    const geo = new THREE.CapsuleGeometry(radius, capLen, 10, 20);
+    const mesh = new THREE.Mesh(geo, goldAmberMat);
 
-    const y = startY - i * slatSpacing;
-    const z = 0.05 + Math.sin(i * 0.7) * 0.03;
-    mesh.position.set(0, y, z);
+    const x = startX + i * spacing;
+    const z = (Math.random() - 0.5) * 0.02;
+    mesh.position.set(x, 0, z);
 
-    slatData.push({ mesh, origY: y, origZ: z, phase, index: i });
-    const part = fly(mesh);
-    parts.push(part);
-    g.add(part);
+    barData.push({ mesh, origX: x, origZ: z, phase: i * 0.28, index: i, baseLen: capLen });
+
+    const flyGroup = fly(mesh);
+    parts.push(flyGroup);
+    g.add(flyGroup);
   }
 
   const object = normalise(g);
@@ -306,14 +205,14 @@ const acousticWave = (glass: THREE.Material): FacetBuilt => {
     object,
     parts,
     tick: (t, b) => {
-      slatData.forEach(({ mesh, origY, origZ, phase, index }) => {
-        const wave = Math.sin(t * 2.2 + phase) * (0.04 + b * 0.08);
-        const flyZ = b * 0.45 * (index % 2 === 0 ? 1 : -1);
-        mesh.position.y = origY + Math.sin(t * 1.5 + index) * 0.02 + b * 0.1 * (index - slatCount / 2);
-        mesh.position.z = origZ + wave + flyZ;
-        mesh.rotation.x = Math.sin(t * 1.4 + phase) * 0.04 + b * 0.2;
+      barData.forEach(({ mesh, origX, origZ, phase, index }) => {
+        const pulse = Math.sin(t * 3.2 + phase) * (0.08 + b * 0.25);
+        mesh.scale.y = 1.0 + pulse;
+        const flyOffsetZ = b * 0.35 * Math.sin(index * 0.6);
+        const flyOffsetX = b * 0.15 * (index - barCount / 2) / (barCount / 2);
+        mesh.position.x = origX + flyOffsetX;
+        mesh.position.z = origZ + Math.sin(t * 2.0 + index * 0.2) * 0.02 + flyOffsetZ;
       });
-      frameMesh.position.z = -0.06 - b * 0.4;
     },
   };
 };
@@ -321,8 +220,8 @@ const acousticWave = (glass: THREE.Material): FacetBuilt => {
 export const FACET_SHAPES: Record<string, FacetShapeDef> = {
   acousticWave: {
     id: "acousticWave",
-    label: "3D Wavy Acoustic Panel Logo",
-    alt: "A 3D wavy acoustic panel ceiling installation with undulating wooden baffles in a modern architectural frame. Hover or tap to expand.",
+    label: "3D Acoustiwave Soundwave Logo",
+    alt: "A 3D golden amber audio soundwave logo for Acoustiwave. Hover or tap to expand the soundwave equalizer.",
     industries: ["acoustic", "soundproofing", "audio", "music", "studio", "engineering"],
     build: acousticWave,
   },

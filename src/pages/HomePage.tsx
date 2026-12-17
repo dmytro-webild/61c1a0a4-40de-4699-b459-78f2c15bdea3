@@ -41,8 +41,8 @@ export default function HomePage() {
 
       <LoaderGlowRise
         wordmark={[
-          "AcousticWave",
-          "Solutions"
+          "Acoustiwave",
+          ""
         ]}
         introDelay={1.3}
       />

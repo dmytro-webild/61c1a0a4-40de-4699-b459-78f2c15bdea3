@@ -77,7 +77,7 @@ export const translations = {
     },
     metrics: {
       tag: "Proven Results",
-      title: "Why Choose AcousticWave",
+      title: "Why Choose Acoustiwave",
       items: [
         { value: "95%", label: "Maximum sound absorption" },
         { value: "500+", label: "Completed projects" },
@@ -118,7 +118,7 @@ export const translations = {
           imageAlt: "Hispanic business professional",
         },
         {
-          quote: "AcousticWave panels delivered precise acoustic absorption and sleek design aesthetics for our commercial office project.",
+          quote: "Acoustiwave panels delivered precise acoustic absorption and sleek design aesthetics for our commercial office project.",
           name: "Callum Patel",
           role: "Commercial Architect",
           imageAlt: "Businessman working in office",
@@ -147,7 +147,7 @@ export const translations = {
           description: "Our panels absorb sound reflections, dramatically reducing echo, reverberation, and ambient noise in rooms, studios, and commercial spaces.",
         },
         {
-          title: "How do I install AcousticWave panels on my wall?",
+          title: "How do I install Acoustiwave panels on my wall?",
           description: "Most panels come with mounting hardware or high-tack adhesive strips for straightforward installation on walls and ceilings.",
         },
         {
@@ -191,7 +191,7 @@ export const translations = {
       supportTitle: "Support",
       faqLink: "Frequently Asked Questions",
       contactLink: "Contact Us",
-      copyright: "© 2026 AcousticWave Solutions. All rights reserved.",
+      copyright: "© 2026 Acoustiwave Solutions. All rights reserved.",
     },
   },
   fr: {
@@ -255,7 +255,7 @@ export const translations = {
     },
     metrics: {
       tag: "Résultats prouvés",
-      title: "Pourquoi choisir AcousticWave",
+      title: "Pourquoi choisir Acoustiwave",
       items: [
         { value: "95%", label: "Absorption acoustique maximale" },
         { value: "500+", label: "Projets réalisés" },
@@ -296,7 +296,7 @@ export const translations = {
           imageAlt: "Professionnel d'origine hispanique",
         },
         {
-          quote: "Les panneaux AcousticWave ont apporté une absorption acoustique précise et une esthétique élégante à notre projet de bureaux commerciaux.",
+          quote: "Les panneaux Acoustiwave ont apporté une absorption acoustique précise et une esthétique élégante à notre projet de bureaux commerciaux.",
           name: "Callum Patel",
           role: "Architecte commercial",
           imageAlt: "Homme d'affaires travaillant dans un bureau",
@@ -325,7 +325,7 @@ export const translations = {
           description: "Nos panneaux absorbent les réflexions sonores, réduisant considérablement l'écho, la réverbération et le bruit ambiant dans les logements, studios et locaux commerciaux.",
         },
         {
-          title: "Comment installer les panneaux AcousticWave sur mon mur ?",
+          title: "Comment installer les panneaux Acoustiwave sur mon mur ?",
           description: "La plupart des panneaux sont livrés avec les fixations nécessaires ou un adhésif haute résistance pour une installation simple aux murs et plafonds.",
         },
         {
@@ -369,7 +369,7 @@ export const translations = {
       supportTitle: "Assistance",
       faqLink: "Foire aux questions",
       contactLink: "Nous contacter",
-      copyright: "© 2026 AcousticWave Solutions. Tous droits réservés.",
+      copyright: "© 2026 Acoustiwave Solutions. Tous droits réservés.",
     },
   },
   es: {
@@ -433,7 +433,7 @@ export const translations = {
     },
     metrics: {
       tag: "Resultados Probados",
-      title: "Por qué elegir AcousticWave",
+      title: "Por qué elegir Acoustiwave",
       items: [
         { value: "95%", label: "Absorción acústica máxima" },
         { value: "500+", label: "Proyectos completados" },
@@ -474,7 +474,7 @@ export const translations = {
           imageAlt: "Profesional de negocios",
         },
         {
-          quote: "AcousticWave aportó una absorción precisa y un diseño sofisticado a nuestro proyecto de oficinas comerciales.",
+          quote: "Acoustiwave aportó una absorción precisa y un diseño sofisticado a nuestro proyecto de oficinas comerciales.",
           name: "Callum Patel",
           role: "Arquitecto Comercial",
           imageAlt: "Empresario en la oficina",
@@ -503,7 +503,7 @@ export const translations = {
           description: "Nuestros paneles absorben las reflexiones sonoras, reduciendo sensiblemente el eco, la reverberación y el ruido ambiental.",
         },
         {
-          title: "¿Cómo instalo los paneles AcousticWave en la pared?",
+          title: "¿Cómo instalo los paneles Acoustiwave en la pared?",
           description: "La mayoría incluye herrajes o adhesivos de alto agarre para una instalación sencilla en paredes y techos.",
         },
         {
@@ -547,7 +547,7 @@ export const translations = {
       supportTitle: "Soporte",
       faqLink: "Preguntas Frecuentes",
       contactLink: "Contáctenos",
-      copyright: "© 2026 AcousticWave Solutions. Todos los derechos reservados.",
+      copyright: "© 2026 Acoustiwave Solutions. Todos los derechos reservados.",
     },
   },
   de: {
@@ -611,7 +611,7 @@ export const translations = {
     },
     metrics: {
       tag: "Bewährte Ergebnisse",
-      title: "Warum AcousticWave wählen",
+      title: "Warum Acoustiwave wählen",
       items: [
         { value: "95%", label: "Maximale Schallabsorption" },
         { value: "500+", label: "Abgeschlossene Projekte" },
@@ -652,7 +652,7 @@ export const translations = {
           imageAlt: "Geschäftsperson im Büro",
         },
         {
-          quote: "AcousticWave Paneele boten punktgenaue Schallabsorption und edle Optik für unser Großraumbüro-Projekt.",
+          quote: "Acoustiwave Paneele boten punktgenaue Schallabsorption und edle Optik für unser Großraumbüro-Projekt.",
           name: "Callum Patel",
           role: "Gewerbearchitekt",
           imageAlt: "Geschäftsmann bei der Arbeit",
@@ -681,7 +681,7 @@ export const translations = {
           description: "Unsere Paneele absorbieren Schallreflexionen und reduzieren Nachhall, Echo und Hintergrundgeräusche spürbar.",
         },
         {
-          title: "Wie werden AcousticWave Paneele an der Wand montiert?",
+          title: "Wie werden Acoustiwave Paneele an der Wand montiert?",
           description: "Die meisten Paneele werden mit praktischen Montageschienen oder Spezialkleber für einfache Montage geliefert.",
         },
         {
@@ -725,7 +725,7 @@ export const translations = {
       supportTitle: "Support",
       faqLink: "Häufige Fragen",
       contactLink: "Kontaktieren Sie uns",
-      copyright: "© 2026 AcousticWave Solutions. Alle Rechte vorbehalten.",
+      copyright: "© 2026 Acoustiwave Solutions. Alle Rechte vorbehalten.",
     },
   },
   it: {
@@ -789,7 +789,7 @@ export const translations = {
     },
     metrics: {
       tag: "Risultati Comprovati",
-      title: "Perché Scegliere AcousticWave",
+      title: "Perché Scegliere Acoustiwave",
       items: [
         { value: "95%", label: "Massimo assorbimento acustico" },
         { value: "500+", label: "Progetti completati" },
@@ -830,7 +830,7 @@ export const translations = {
           imageAlt: "Professionista d'affari",
         },
         {
-          quote: "I pannelli AcousticWave hanno garantito un assorbimento acustico preciso e un design elegante per il nostro progetto di uffici commerciali.",
+          quote: "I pannelli Acoustiwave hanno garantito un assorbimento acustico preciso e un design elegante per il nostro progetto di uffici commerciali.",
           name: "Callum Patel",
           role: "Architetto Commerciale",
           imageAlt: "Uomo d'affari al lavoro in ufficio",
@@ -859,7 +859,7 @@ export const translations = {
           description: "I nostri pannelli assorbono le riflessioni sonore, riducendo drasticamente eco, riverbero e rumore ambientale in stanze, studio e spazi commerciali.",
         },
         {
-          title: "Come posso installare i pannelli AcousticWave sulla parete?",
+          title: "Come posso installare i pannelli Acoustiwave sulla parete?",
           description: "La maggior parte dei pannelli viene fornita con kit di montaggio o strisce adesive ad alta tenuta per un'installazione semplice su pareti e soffitti.",
         },
         {
@@ -903,7 +903,7 @@ export const translations = {
       supportTitle: "Supporto",
       faqLink: "Domande Frequenti",
       contactLink: "Contattaci",
-      copyright: "© 2026 AcousticWave Solutions. Tutti i diritti riservati.",
+      copyright: "© 2026 Acoustiwave Solutions. Tutti i diritti riservati.",
     },
   },
 };
